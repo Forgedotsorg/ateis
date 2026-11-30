@@ -10,8 +10,12 @@
 !i18n/
 !.vercelignore
 !.gitignore
-# Each new page folder is whitelisted here, e.g.:
-# !about/
+# Page folders (each new top-level page folder must be added here)
+!about/
+!solutions/
+!velox/
+!projects/
+!contact/
 
 # macOS folder metadata
 .DS_Store

@@ -18,9 +18,11 @@ const TRANSLIT = ['واتساب', 'أتيس', 'اتيس', 'أتيّس', 'فيل�
 // Latin words that are ordinary English (sentence words), not names/codes: ignored by the "missing" check
 const COMMON = new Set(('A An The Our We Your You Yes No For From In On Of And Or To With Hello Hi It Its This That Also Up All Each More Most New One Two Five Get Ask See Read Call Email Send Talk Request Open Close Expand Collapse Home About Solutions Projects Contact Primary Main Skip Earlier Today Speak Stop Listening Microphone Voice Online Since Leading Head Office Dubai Abu Dhabi Silicon Oasis UAE Middle East Unit Box P.O Tel Hours Sunday Thursday Public Address Alarm Commercial Pro Audio Loudspeakers Fire Detection Smart City Quick Links Designed Reference Landmarks Burj Al Arab Metro Mall Emirates Jumeirah Towers King Khaled International Airport Riyadh Chennai Rail Oman Surat Diamond Bourse Civil Defence Navi Mumbai India Egypt Saudi Arabia France Canada Gulf Africa Bakhoor Mode Hussam Haddad Philip Phil Witts Pranav Bhavsar Ajay Yadav Chief Executive Officer Operating Director Planning Engineering Manager Co-Founder Webinar Series Made Vision Now Leading-Innovation Life-Safety Industry Start Explore Who Formed Five Which Where Support Datasheets Careers Villa Certifications Industries System Integrated Good Prices').split(' '));
 // Reviewed: ordinary terms the Arabic translates on purpose
-['I', 'AI', 'IoT', 'HQ', 'R', 'D', '3D', 'CV', '10-year', 'AM/FM', 'FZCO'].forEach(w => COMMON.add(w));
+['I', 'AI', 'IoT', 'HQ', 'R', 'D', '3D', 'CV', '10-year', 'AM/FM', 'FZCO', '30-minute', 'DSO', 'CH', 'MS', '54-approved', 'CEO', 'GST',
+ '30-Minute', 'PA', 'ONE', 'USA', 'GCC', 'UNESCO', 'REEM', 'MTBF', 'PC', 'CCTV', 'DSPs', 'Unit-1', '4th', '5-star', '13-year-old', '16-rack',
+ '48-channel', '48-Channel', '61-storey', '56-storey', '4-channel', '2-channel', '2-way', '8-loop', '32-bit'].forEach(w => COMMON.add(w));
 // Reviewed per string: a name-like word used as an ordinary word there
-const REVIEWED = {};
+const REVIEWED = { 'The first 4G': ['4G'] }; // 4G moves to the gold second line of the same Arabic heading
 const KEEP_HINT = /^(?=.*[A-Z0-9])[A-Za-z0-9][A-Za-z0-9.+\-/×]*$/; // looks like a name / code / acronym
 const BRANDS = /^(ATEÏS|VELOX|BOUTIQUE|IDA8|DIVA|PRIMA|TERRACOM|PENTON|MAGELLAN|VANTUM|DENALI|VERS|TECNARE|ASHLY|SoundTube|Messenger|PRO-STREAM|TuneXu|Xchange-300|EASE|Dante|Modbus|Intertek|LPCB|BSI|WhatsApp|LinkedIn|SeaWorld|ForgeWeb|LIU-1|POSSIBLE|TEAM)$/;
 const tokens = en => (en.replace(/<[^>]+>/g, ' ').match(/[A-Za-zÏ0-9][A-Za-zÏ0-9.+\-/]*[A-Za-zÏ0-9+]|[A-Za-z0-9]/g) || [])
