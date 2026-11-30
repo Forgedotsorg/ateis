@@ -703,6 +703,10 @@
             gap: 12px;
         }
 
+        .btn-actions.is-spaced {
+            margin-top: var(--space-6);
+        }
+
         /* Text link: a gold underline draws in */
         .link {
             color: var(--color-text);
@@ -1223,6 +1227,27 @@
             margin-top: 0;
         }
 
+        /* the "Explore" strip: secondary pages along the bottom of the panel */
+        .mega-strip {
+            grid-column: 1 / -1;
+            min-height: 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 26px;
+            padding: 14px 18px;
+        }
+
+        .mega-strip a {
+            font-size: .9rem;
+            color: var(--color-muted);
+            transition: color var(--dur-fast);
+        }
+
+        .mega-strip a:hover {
+            color: var(--color-gold-2);
+        }
+
         /* ─── Phone menu "console" (below 1100px) ─── */
         .site-menu {
             position: fixed;
@@ -1323,6 +1348,31 @@
         .site-menu.open .site-menu-footer {
             opacity: 1;
             transition-delay: .7s;
+        }
+
+        .site-menu-more {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: var(--space-5);
+            padding-inline-start: 22px;
+            font-family: var(--font-mono);
+            font-size: .76rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            opacity: 0;
+            transition: opacity .6s var(--ease-out);
+        }
+
+        .site-menu.open .site-menu-more {
+            opacity: 1;
+            transition-delay: .65s;
+        }
+
+        .site-menu-more a:hover,
+        .site-menu-more a[aria-current="page"] {
+            color: var(--color-gold-2);
         }
 
         .site-menu-contacts {
@@ -2554,7 +2604,7 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+            grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
             gap: var(--space-10);
             padding-bottom: var(--space-12);
         }
@@ -4139,6 +4189,10 @@
             gap: 12px;
         }
 
+        .btn-actions.is-spaced {
+            margin-top: var(--space-6);
+        }
+
         /* Text link: a gold underline draws in */
         .link {
             color: var(--color-text);
@@ -4659,6 +4713,27 @@
             margin-top: 0;
         }
 
+        /* the "Explore" strip: secondary pages along the bottom of the panel */
+        .mega-strip {
+            grid-column: 1 / -1;
+            min-height: 0;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 26px;
+            padding: 14px 18px;
+        }
+
+        .mega-strip a {
+            font-size: .9rem;
+            color: var(--color-muted);
+            transition: color var(--dur-fast);
+        }
+
+        .mega-strip a:hover {
+            color: var(--color-gold-2);
+        }
+
         /* ─── Phone menu "console" (below 1100px) ─── */
         .site-menu {
             position: fixed;
@@ -4759,6 +4834,31 @@
         .site-menu.open .site-menu-footer {
             opacity: 1;
             transition-delay: .7s;
+        }
+
+        .site-menu-more {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            margin-top: var(--space-5);
+            padding-inline-start: 22px;
+            font-family: var(--font-mono);
+            font-size: .76rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+            opacity: 0;
+            transition: opacity .6s var(--ease-out);
+        }
+
+        .site-menu.open .site-menu-more {
+            opacity: 1;
+            transition-delay: .65s;
+        }
+
+        .site-menu-more a:hover,
+        .site-menu-more a[aria-current="page"] {
+            color: var(--color-gold-2);
         }
 
         .site-menu-contacts {
@@ -5990,7 +6090,7 @@
 
         .footer-grid {
             display: grid;
-            grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr));
+            grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr));
             gap: var(--space-10);
             padding-bottom: var(--space-12);
         }
@@ -7062,6 +7162,7 @@
                     <a class="mega-item is-red" href="../../velox/" style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8Z" /></svg><b>Fire Detection · VELOX</b><span>Panels, detectors, sounders, cloud</span></a>
                     <a class="mega-item" href="../../solutions/smart-city/" style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" /><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8" /></svg><b>Smart City &amp; IoT</b><span>VELOX CLOUD and real-time alerts</span></a>
                     <a class="mega-item is-red" href="../../velox/villa/" style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6 10v9h12v-9M10 19v-5h4v5" /></svg><b>Villa fire alarms</b><span>30-minute wireless installation</span></a>
+                    <div class="mega-strip mega-item" style="--i:7"><span class="label"><i class="dot"></i>Explore</span><a href="../../industries/">Industries</a><a href="../../services/">Services &amp; support</a><a href="../../news/">News &amp; events</a><a href="../../faq/">FAQ</a></div>
                 </div>
             </nav>
 
@@ -7086,6 +7187,13 @@
             <a class="site-menu-link" href="../../downloads/" style="--d:.25s"><span class="num">06</span>Downloads</a>
             <a class="site-menu-link" href="../../about/" style="--d:.3s"><span class="num">07</span>About</a>
             <a class="site-menu-link" href="../../contact/" style="--d:.35s"><span class="num">08</span>Contact</a>
+        </nav>
+        <nav class="site-menu-more" aria-label="More pages">
+            <a href="../../industries/">Industries</a>
+            <a href="../../services/">Services</a>
+            <a href="../../news/">News &amp; events</a>
+            <a href="../../faq/">FAQ</a>
+            <a href="../../careers/">Careers</a>
         </nav>
         <div class="site-menu-footer">
             <address class="site-menu-contacts">
@@ -7226,10 +7334,20 @@
                         <ul class="footer-links">
                             <li><a href="../../about/">About ATEÏS</a></li>
                             <li><a href="../../products/">Products</a></li>
-                            <li><a href="../../downloads/">Downloads</a></li>
                             <li><a href="../../projects/">Projects</a></li>
-                            <li><a href="../../velox/villa/">Villa fire alarms</a></li>
+                            <li><a href="../../careers/">Careers</a></li>
                             <li><a href="../../contact/">Contact</a></li>
+                        </ul>
+                    </nav>
+                    <nav class="footer-col" aria-label="Resources">
+                        <h3>Resources</h3>
+                        <ul class="footer-links">
+                            <li><a href="../../industries/">Industries</a></li>
+                            <li><a href="../../services/">Services &amp; support</a></li>
+                            <li><a href="../../downloads/">Downloads</a></li>
+                            <li><a href="../../news/">News &amp; events</a></li>
+                            <li><a href="../../faq/">FAQ</a></li>
+                            <li><a href="../../velox/villa/">Villa fire alarms</a></li>
                         </ul>
                     </nav>
                     <div class="footer-col">
@@ -7356,7 +7474,7 @@
                 var u = new URL(a.getAttribute('href') || a.getAttribute('data-section'), location.href);
                 if (here.indexOf(u.pathname) === 0) { current = a; a.classList.add('is-active'); if (a.tagName === 'A') a.setAttribute('aria-current', 'page'); }
             });
-            document.querySelectorAll('.site-menu-link').forEach(function (a) {
+            document.querySelectorAll('.site-menu-link, .site-menu-more a').forEach(function (a) {
                 var p = new URL(a.href).pathname;
                 if (p === here || (p.length > 4 && here.indexOf(p) === 0 && a.getAttribute('href') !== './')) a.setAttribute('aria-current', 'page');
             });

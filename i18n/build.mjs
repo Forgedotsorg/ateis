@@ -243,8 +243,9 @@ function arabicPage(p, src) {
       for (const it of node.itemListElement) { it.name = tr(it.name, 'ld') ?? it.name; if (it.item) it.item = it.item.replace(DOMAIN, DOMAIN + 'ar/'); }
     }
     if (node['@type'] === 'FAQPage') {
-      const qs = [...html.matchAll(/id="faq-q(\d+)">([\s\S]*?)<span class="faq-icon"/g)].map(m => strip(m[2]));
-      const as = [...html.matchAll(/<div class="faq-answer-inner">([\s\S]*?)<\/div><\/div>/g)].map(m => strip(m[1]));
+      // the visible FAQ: <details class="… faq-item …"><summary>question</summary><p>answer</p></details>
+      const items = [...html.matchAll(/<details class="[^"]*\bfaq-item\b[^"]*"[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+      const qs = items.map(m => strip(m[1])), as = items.map(m => strip(m[2]));
       if (!qs.length || qs.length !== as.length) fail(p + 'index.html: FAQ extraction failed ' + qs.length + ' / ' + as.length);
       node['@id'] = toAr(node['@id']); node.isPartOf = { '@id': arUrl + '#webpage' }; node.inLanguage = 'ar';
       node.mainEntity = qs.map((q, k) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: as[k] } }));

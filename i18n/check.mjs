@@ -22,7 +22,9 @@ const COMMON = new Set(('A An The Our We Your You Yes No For From In On Of And O
  '30-Minute', 'PA', 'ONE', 'USA', 'GCC', 'UNESCO', 'REEM', 'MTBF', 'PC', 'CCTV', 'DSPs', 'Unit-1', '4th', '5-star', '13-year-old', '16-rack',
  '48-channel', '48-Channel', '61-storey', '56-storey', '4-channel', '2-channel', '2-way', '8-loop', '32-bit',
   // Release 2 (product catalogue): count words, regions and common abbreviations written in Arabic
-  '4-zone', '8-zone', '9-line', '8-step', '4-step', '3-wire', '3-pin', '3-party', '5-strand', 'EU', 'US', 'ME', 'AC', 'UV', 'TV', 'PCs', 'LEDs', 'I/O', 'PSU', 'GUI', 'GUIs', 'A/B-line', '5-line', '8-line', '10-line', '12-key', '56-zone', '4-core', '16-character', '2D', 'AHUs'].forEach(w => COMMON.add(w));
+  '4-zone', '8-zone', '9-line', '8-step', '4-step', '3-wire', '3-pin', '3-party', '5-strand', 'EU', 'US', 'ME', 'AC', 'UV', 'TV', 'PCs', 'LEDs', 'I/O', 'PSU', 'GUI', 'GUIs', 'A/B-line', '5-line', '8-line', '10-line', '12-key', '56-zone', '4-core', '16-character', '2D', 'AHUs',
+  // Release 3: FAQ = الأسئلة الشائعة, COO = الرئيس التنفيذي للعمليات, KSA = السعودية, DWTC written out
+  'FAQ', 'COO', 'KSA', 'DWTC', '54-certified'].forEach(w => COMMON.add(w));
 // Reviewed per string: a name-like word used as an ordinary word there
 const REVIEWED = { 'The first 4G': ['4G'] }; // 4G moves to the gold second line of the same Arabic heading
 const KEEP_HINT = /^(?=.*[A-Z0-9])[A-Za-z0-9][A-Za-z0-9.+\-/×]*$/; // looks like a name / code / acronym
