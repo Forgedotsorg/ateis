@@ -228,7 +228,7 @@ function arabicPage(p, src) {
   swap('<meta property="og:locale:alternate" content="ar_AE">', '<meta property="og:locale:alternate" content="en_AE">');
   // Language switch: on /ar/ it links back to the same English page
   swap('<a class="lang-switch" href="' + (d ? up(d) : './') + 'ar/' + p + '" hreflang="ar" lang="ar" aria-label="العربية" data-no-i18n>ع</a>',
-    '<a class="lang-switch" href="' + up(d + 1) + p + '" hreflang="en" lang="en" aria-label="English" data-no-i18n>EN</a>');
+    '<a class="lang-switch" href="' + up(d + 1) + p + '" hreflang="en" lang="en" aria-label="EN – English" data-no-i18n>EN</a>');
   // Arabic font (inlined @font-face, see i18n/ar-fonts.html)
   html = html.replace('</head>', fs.readFileSync(FONTS_FILE, 'utf8').trim() + '\n</head>');
 

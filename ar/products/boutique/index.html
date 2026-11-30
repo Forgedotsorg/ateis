@@ -159,7 +159,7 @@
             /* Text + lines */
             --color-text: #eef2fb;
             --color-muted: #8e9bb8;
-            --color-dim: #5d6a88;
+            --color-dim: #7986a5;
             --color-line: rgba(255, 255, 255, .08);
             --color-line-2: rgba(255, 255, 255, .14);
             --color-on-gold: #1b1204;
@@ -701,6 +701,11 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+        }
+
+        /* a phone number never breaks across lines */
+        a[href^="tel:"] {
+            white-space: nowrap;
         }
 
         .btn-actions.is-spaced {
@@ -3645,7 +3650,7 @@
             /* Text + lines */
             --color-text: #eef2fb;
             --color-muted: #8e9bb8;
-            --color-dim: #5d6a88;
+            --color-dim: #7986a5;
             --color-line: rgba(255, 255, 255, .08);
             --color-line-2: rgba(255, 255, 255, .14);
             --color-on-gold: #1b1204;
@@ -4187,6 +4192,11 @@
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+        }
+
+        /* a phone number never breaks across lines */
+        a[href^="tel:"] {
+            white-space: nowrap;
         }
 
         .btn-actions.is-spaced {
@@ -7209,7 +7219,7 @@
             <div class="header-actions">
                 <span class="status-chip" id="statusChip"><i class="dot is-ok"></i><span id="statusText">واحة دبي · مفتوح</span></span>
                 <!-- The other language: i18n/build.mjs sets this link for each page (and swaps it on /ar/) -->
-                <a class="lang-switch" href="../../../products/boutique/" hreflang="en" lang="en" aria-label="English" data-no-i18n>EN</a>
+                <a class="lang-switch" href="../../../products/boutique/" hreflang="en" lang="en" aria-label="EN – English" data-no-i18n>EN</a>
                 <a class="btn btn-primary btn-sm magnetic header-quote" href="../../contact/"><span>اطلب عرض سعر</span></a>
                 <button class="header-menu-btn" id="mobileMenuToggle" type="button" aria-controls="mobileMenuOverlay" aria-expanded="false" aria-label="فتح القائمة"></button>
             </div>
@@ -7217,7 +7227,7 @@
     </header>
 
     <!-- Phone menu "console" (below 1100px) -->
-    <div class="site-menu" id="mobileMenuOverlay" aria-hidden="true" tabindex="-1">
+    <div class="site-menu" id="mobileMenuOverlay" inert tabindex="-1">
         <nav class="site-menu-links" aria-label="القائمة الرئيسية">
             <a class="site-menu-link" href="../../" style="--d:0s"><span class="num">01</span>الرئيسية</a>
             <a class="site-menu-link" href="../../solutions/" style="--d:.05s"><span class="num">02</span>الحلول</a>
@@ -7567,9 +7577,13 @@
             /* ===================== MENU (below 1100px) ===================== */
             var toggle = document.getElementById('mobileMenuToggle');
             var menu = document.getElementById('mobileMenuOverlay');
+            // Closed, the menu is inert (no focus, hidden from assistive tech). Open, everything behind it except the
+            // header is inert, so keyboard focus stays between the header and the menu.
+            var behind = [].filter.call(document.body.children, function (el) { return el !== menu && el !== header && el.tagName !== 'SCRIPT'; });
             function openMenu() {
                 menu.classList.add('open');
-                menu.setAttribute('aria-hidden', 'false');
+                menu.inert = false;
+                behind.forEach(function (el) { el.inert = true; });
                 document.body.classList.add('menu-open', 'is-locked');
                 header.classList.remove('is-hidden');
                 toggle.setAttribute('aria-expanded', 'true');
@@ -7579,7 +7593,8 @@
             function closeMenu(returnFocus) {
                 if (!menu.classList.contains('open')) return;
                 menu.classList.remove('open');
-                menu.setAttribute('aria-hidden', 'true');
+                menu.inert = true;
+                behind.forEach(function (el) { el.inert = false; });
                 document.body.classList.remove('menu-open', 'is-locked');
                 toggle.setAttribute('aria-expanded', 'false');
                 toggle.setAttribute('aria-label', L("فتح القائمة"));
