@@ -780,7 +780,9 @@
 
         .readout strong {
             display: inline-block;
-            white-space: nowrap;
+            max-width: 100%;
+            text-wrap: balance;
+            overflow-wrap: break-word;
             font-family: var(--font-display);
             font-weight: 500;
             font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
@@ -2296,6 +2298,146 @@
             border-inline-start: 1px solid var(--color-line);
         }
 
+
+        /* ─── Search (inside a filter bar) ─── */
+        .search {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 380px;
+            margin-inline-start: auto;
+        }
+
+        .search input {
+            width: 100%;
+            height: 42px;
+            padding-inline: 42px 16px;
+            border: 0;
+            border-radius: var(--radius-full);
+            background: rgba(0, 0, 0, .25);
+            box-shadow: inset 0 0 0 1px var(--color-line-2);
+            font: inherit;
+            font-size: .92rem;
+            color: var(--color-text);
+            transition: box-shadow var(--dur-fast);
+        }
+
+        .search input::placeholder {
+            color: var(--color-dim);
+        }
+
+        .search input:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .7), 0 0 0 4px rgba(252, 176, 65, .08);
+        }
+
+        .search svg {
+            position: absolute;
+            inset-inline-start: 15px;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translateY(-50%);
+            fill: none;
+            stroke: var(--color-muted);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-dim);
+        }
+
+        .empty-state {
+            padding: var(--card-pad);
+            text-align: center;
+            color: var(--color-muted);
+        }
+
+        /* ─── Documents (downloads drawer + centre) ─── */
+        .docs {
+            display: grid;
+            gap: 8px;
+        }
+
+        .doc {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, .025);
+            box-shadow: inset 0 0 0 1px var(--color-line);
+            transition: box-shadow var(--dur-fast), background-color var(--dur-fast);
+        }
+
+        .doc[hidden] {
+            display: none;
+        }
+
+        .doc:hover {
+            background: rgba(252, 176, 65, .04);
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .35);
+        }
+
+        .doc-type,
+        .doc-access {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-gold-2);
+        }
+
+        .doc-title {
+            font-weight: 500;
+        }
+
+        .doc-title small {
+            display: block;
+            font-size: .8rem;
+            font-weight: 400;
+            color: var(--color-dim);
+        }
+
+        .doc-access {
+            color: var(--color-ok);
+        }
+
+        .doc-access.is-registered {
+            color: var(--color-muted);
+        }
+
+        .doc .link-arrow {
+            font-size: .86rem;
+            color: var(--color-gold-2);
+            white-space: nowrap;
+        }
+
+
+        /* Product family heroes: the name is the headline, the tagline a smaller gold line beneath it */
+        .page-title.is-product {
+            font-size: clamp(2.4rem, 1.5rem + 3vw, 4.4rem);
+        }
+
+        .page-title.is-product .text-gold,
+        .page-title.is-product .text-red {
+            display: block;
+            margin-top: .3em;
+            font-size: .4em;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .page-title.is-product br {
+            display: none;
+        }
+
         /* Modifiers (instead of inline styles) */
         .card-tags.is-flush {
             margin-top: 0;
@@ -3291,6 +3433,22 @@
             .hub-node {
                 font-size: .56rem;
                 padding: 6px 9px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .doc {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 6px 14px;
+            }
+
+            .doc-type {
+                grid-column: 1 / -1;
+            }
+
+            .search {
+                max-width: none;
+                margin-inline-start: 0;
             }
         }
         /* ══ /SHARED:css-responsive ══ */
@@ -4058,7 +4216,9 @@
 
         .readout strong {
             display: inline-block;
-            white-space: nowrap;
+            max-width: 100%;
+            text-wrap: balance;
+            overflow-wrap: break-word;
             font-family: var(--font-display);
             font-weight: 500;
             font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
@@ -5574,6 +5734,146 @@
             border-inline-start: 1px solid var(--color-line);
         }
 
+
+        /* ─── Search (inside a filter bar) ─── */
+        .search {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 380px;
+            margin-inline-start: auto;
+        }
+
+        .search input {
+            width: 100%;
+            height: 42px;
+            padding-inline: 42px 16px;
+            border: 0;
+            border-radius: var(--radius-full);
+            background: rgba(0, 0, 0, .25);
+            box-shadow: inset 0 0 0 1px var(--color-line-2);
+            font: inherit;
+            font-size: .92rem;
+            color: var(--color-text);
+            transition: box-shadow var(--dur-fast);
+        }
+
+        .search input::placeholder {
+            color: var(--color-dim);
+        }
+
+        .search input:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .7), 0 0 0 4px rgba(252, 176, 65, .08);
+        }
+
+        .search svg {
+            position: absolute;
+            inset-inline-start: 15px;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translateY(-50%);
+            fill: none;
+            stroke: var(--color-muted);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-dim);
+        }
+
+        .empty-state {
+            padding: var(--card-pad);
+            text-align: center;
+            color: var(--color-muted);
+        }
+
+        /* ─── Documents (downloads drawer + centre) ─── */
+        .docs {
+            display: grid;
+            gap: 8px;
+        }
+
+        .doc {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, .025);
+            box-shadow: inset 0 0 0 1px var(--color-line);
+            transition: box-shadow var(--dur-fast), background-color var(--dur-fast);
+        }
+
+        .doc[hidden] {
+            display: none;
+        }
+
+        .doc:hover {
+            background: rgba(252, 176, 65, .04);
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .35);
+        }
+
+        .doc-type,
+        .doc-access {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-gold-2);
+        }
+
+        .doc-title {
+            font-weight: 500;
+        }
+
+        .doc-title small {
+            display: block;
+            font-size: .8rem;
+            font-weight: 400;
+            color: var(--color-dim);
+        }
+
+        .doc-access {
+            color: var(--color-ok);
+        }
+
+        .doc-access.is-registered {
+            color: var(--color-muted);
+        }
+
+        .doc .link-arrow {
+            font-size: .86rem;
+            color: var(--color-gold-2);
+            white-space: nowrap;
+        }
+
+
+        /* Product family heroes: the name is the headline, the tagline a smaller gold line beneath it */
+        .page-title.is-product {
+            font-size: clamp(2.4rem, 1.5rem + 3vw, 4.4rem);
+        }
+
+        .page-title.is-product .text-gold,
+        .page-title.is-product .text-red {
+            display: block;
+            margin-top: .3em;
+            font-size: .4em;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .page-title.is-product br {
+            display: none;
+        }
+
         /* Modifiers (instead of inline styles) */
         .card-tags.is-flush {
             margin-top: 0;
@@ -6571,6 +6871,22 @@
                 padding: 6px 9px;
             }
         }
+
+        @media (max-width: 767.98px) {
+            .doc {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 6px 14px;
+            }
+
+            .doc-type {
+                grid-column: 1 / -1;
+            }
+
+            .search {
+                max-width: none;
+                margin-inline-start: 0;
+            }
+        }
         /* ══ /SHARED:css-responsive ══ */
 
         /* ═══════════════════════════════════════════════════
@@ -6730,6 +7046,7 @@
 
             <nav class="header-nav" id="headerNav" aria-label="Primary">
                 <button class="nav-mega-btn" id="megaBtn" type="button" aria-expanded="false" aria-controls="megaPanel" data-section="./solutions/">Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                <a href="../../products/">Products</a>
                 <a href="../../velox/">VELOX</a>
                 <a href="../../projects/">Projects</a>
                 <a href="../../about/">About</a>
@@ -6763,10 +7080,12 @@
         <nav class="site-menu-links" aria-label="Main">
             <a class="site-menu-link" href="../../" style="--d:0s"><span class="num">01</span>Home</a>
             <a class="site-menu-link" href="../../solutions/" style="--d:.05s"><span class="num">02</span>Solutions</a>
-            <a class="site-menu-link" href="../../velox/" style="--d:.1s"><span class="num">03</span>VELOX</a>
-            <a class="site-menu-link" href="../../projects/" style="--d:.15s"><span class="num">04</span>Projects</a>
-            <a class="site-menu-link" href="../../about/" style="--d:.2s"><span class="num">05</span>About</a>
-            <a class="site-menu-link" href="../../contact/" style="--d:.25s"><span class="num">06</span>Contact</a>
+            <a class="site-menu-link" href="../../products/" style="--d:.1s"><span class="num">03</span>Products</a>
+            <a class="site-menu-link" href="../../velox/" style="--d:.15s"><span class="num">04</span>VELOX</a>
+            <a class="site-menu-link" href="../../projects/" style="--d:.2s"><span class="num">05</span>Projects</a>
+            <a class="site-menu-link" href="../../downloads/" style="--d:.25s"><span class="num">06</span>Downloads</a>
+            <a class="site-menu-link" href="../../about/" style="--d:.3s"><span class="num">07</span>About</a>
+            <a class="site-menu-link" href="../../contact/" style="--d:.35s"><span class="num">08</span>Contact</a>
         </nav>
         <div class="site-menu-footer">
             <address class="site-menu-contacts">
@@ -6799,7 +7118,7 @@
         <section class="section" id="families" aria-labelledby="familiesTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>The families</span><h2 class="section-title split" id="familiesTitle">A loudspeaker<br> <span class="text-gold">for every ceiling.</span></h2></div><p class="section-lead reveal">Models come in /EN versions certified to EN 54-24. Enclosures are UV-stable, smoke-free, halogen-free and UL94-V0 where applicable.</p></div>
-                <div class="grid-4" data-stagger><div class="panel card reveal"><span class="card-num">01</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Ceiling</h3><p>RCS and RGS round metal, RLS, CCS pro-sound, RCS5/FTSL with LED flasher.</p></div><div class="panel card reveal"><span class="card-num">02</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Cabinet &amp; wall</h3><p>PBC, PWC, MWC, JD music cabinets, WWC wooden and APC closed-back.</p></div><div class="panel card reveal"><span class="card-num">03</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg><h3>Vandal-proof</h3><p>SENTRY round and square, and CELL metal sound projectors.</p></div><div class="panel card reveal"><span class="card-num">04</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" /></svg><h3>Horn &amp; projector</h3><p>APH and PH weatherproof, MSH and MPS music horns, MHS metal, PMC marine and CAD projectors.</p></div><div class="panel card reveal"><span class="card-num">05</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Column</h3><p>MCS 2-way metal column speakers, 20, 40 and 80 W.</p></div><div class="panel card reveal"><span class="card-num">06</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" /></svg><h3>Line array</h3><p>SMARTVOX-II-30/60 passive vertical line array.</p></div><div class="panel card reveal"><span class="card-num">07</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><h3>Spherical</h3><p>GB suspended spherical speakers for 360° coverage.</p></div><div class="panel card reveal"><span class="card-num">08</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1" /><rect x="2" y="17" width="6" height="5" rx="1" /><rect x="16" y="17" width="6" height="5" rx="1" /><path d="M12 7v5M5 17v-3h14v3" /></svg><h3>IP speakers</h3><p>PoE/PoE+ models with 20/40 W Class-D, web configuration and optional intercom.</p></div></div>
+                <div class="grid-4" data-stagger><a class="panel card tilt reveal" href="../../products/ceiling-speakers/"><span class="card-num">01</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Ceiling</h3><p>RCS and RGS round metal, RLS, CCS pro-sound, RCS5/FTSL with LED flasher.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/cabinet-speakers/"><span class="card-num">02</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Cabinet &amp; wall</h3><p>PBC, PWC, MWC, JD music cabinets, WWC wooden and APC closed-back.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/vandal-proof-speakers/"><span class="card-num">03</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z" /><path d="m9 12 2 2 4-4" /></svg><h3>Vandal-proof</h3><p>SENTRY round and square, and CELL metal sound projectors.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/horn-projector-speakers/"><span class="card-num">04</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" /></svg><h3>Horn &amp; projector</h3><p>APH and PH weatherproof, MSH and MPS music horns, MHS metal, PMC marine and CAD projectors.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/column-line-arrays/"><span class="card-num">05</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>Column</h3><p>MCS 2-way metal column speakers, 20, 40 and 80 W.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/column-line-arrays/"><span class="card-num">06</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0" /></svg><h3>Line array</h3><p>SMARTVOX-II-30/60 passive vertical line array.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/pendant-speakers/"><span class="card-num">07</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg><h3>Spherical</h3><p>GB suspended spherical speakers for 360° coverage.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card tilt reveal" href="../../products/ip-speakers/"><span class="card-num">08</span><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="5" rx="1" /><rect x="2" y="17" width="6" height="5" rx="1" /><rect x="16" y="17" width="6" height="5" rx="1" /><path d="M12 7v5M5 17v-3h14v3" /></svg><h3>IP speakers</h3><p>PoE/PoE+ models with 20/40 W Class-D, web configuration and optional intercom.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 
@@ -6886,6 +7205,8 @@
                         <h3>Company</h3>
                         <ul class="footer-links">
                             <li><a href="../../about/">About ATEÏS</a></li>
+                            <li><a href="../../products/">Products</a></li>
+                            <li><a href="../../downloads/">Downloads</a></li>
                             <li><a href="../../projects/">Projects</a></li>
                             <li><a href="../../velox/villa/">Villa fire alarms</a></li>
                             <li><a href="../../contact/">Contact</a></li>
@@ -7225,21 +7546,34 @@
                 });
             });
 
-            /* ===================== FILTERS (chips [data-filter] show the [data-tags] items that match) ===================== */
+            /* ===================== FILTERS + SEARCH ===================== */
+            // A [data-filters="#list"] bar: chips [data-filter] show the [data-tags] items of #list that match, an optional
+            // input[data-search] narrows them by text, [data-count] shows how many are shown and [data-empty] shows when none.
             document.querySelectorAll('[data-filters]').forEach(function (bar) {
-                var items = [].slice.call(document.querySelectorAll(bar.getAttribute('data-filters') + ' [data-tags]'));
+                var list = document.querySelector(bar.getAttribute('data-filters'));
+                var items = [].slice.call(list.querySelectorAll('[data-tags]'));
                 var chips = [].slice.call(bar.querySelectorAll('[data-filter]'));
+                var search = bar.querySelector('[data-search]'), count = bar.querySelector('[data-count]'), empty = list.querySelector('[data-empty]');
+                var tag = 'all', texts = items.map(function (it) { return it.textContent.toLowerCase(); });
+                function apply(animate) {
+                    var q = search ? search.value.trim().toLowerCase() : '', shown = 0;
+                    items.forEach(function (it, k) {
+                        var show = (tag === 'all' || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1) && (!q || texts[k].indexOf(q) > -1);
+                        var was = !it.hidden; it.hidden = !show;
+                        if (show) { shown++; if (animate && !was && !reduced) it.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' }); }
+                    });
+                    if (count) count.textContent = shown;
+                    if (empty) empty.hidden = shown > 0;
+                }
                 chips.forEach(function (c) {
                     c.addEventListener('click', function () {
-                        var f = c.getAttribute('data-filter');
+                        tag = c.getAttribute('data-filter');
                         chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-                        items.forEach(function (it) {
-                            var show = f === 'all' || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
-                            it.hidden = !show;
-                            if (show && !reduced) it.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' });
-                        });
+                        apply(true);
                     });
                 });
+                if (search) search.addEventListener('input', function () { apply(false); });
+                apply(false);
             });
 
             /* ===================== CONTACT FORM → WhatsApp / email (nothing is posted to a server) ===================== */

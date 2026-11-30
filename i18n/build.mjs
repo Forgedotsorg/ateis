@@ -116,6 +116,9 @@ const LRI = '⁦', PDI = '⁩';
 const PHONE_RE = /\+?\d{1,4}(?:[ -]\d{1,4}){2,}/g;
 // The legal name stays one left-to-right unit inside Arabic sentences
 const LEGAL = 'ATEÏS Middle East FZCO';
+// A value kept in English that starts with a digit or sign ("+6 dB", "2 × 125 W", "~30 / ~20 dBA") stays one
+// left-to-right unit too; otherwise RTL shows "+6 dB" as "dB 6+". Text that has Arabic letters keeps natural bidi.
+const isolateValue = s => (!/\p{Script=Arabic}/u.test(s) && /[A-Za-z]/.test(s) && /^[^\p{L}]/u.test(s.trim()) && s[0] !== LRI ? LRI + s + PDI : s);
 const isolatePhones = s => s.replace(PHONE_RE, (m, off, all) => (all[off - 1] === LRI ? m : LRI + m + PDI))
   .split(LEGAL).join(LRI + LEGAL + PDI).split(LRI + LRI + LEGAL + PDI + PDI).join(LRI + LEGAL + PDI);
 
@@ -177,7 +180,7 @@ function build(src) {
       const key = norm(decode(raw));
       const ar = tr(key, 'text');
       if (ar == null) out += PHONE_RE.test(raw) && !/\p{L}/u.test(raw) ? raw.replace(PHONE_RE, m => LRI + m + PDI) : raw;
-      else { const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0]; out += lead + encText(ar) + trail; }
+      else { const lead = raw.match(/^\s*/)[0], trail = raw.match(/\s*$/)[0]; out += lead + encText(isolateValue(ar)) + trail; }
       i = textEnd; continue;
     }
     if (src.startsWith('<!--', i)) { // comment (section banners give the context for --todo)

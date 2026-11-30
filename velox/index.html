@@ -774,7 +774,9 @@
 
         .readout strong {
             display: inline-block;
-            white-space: nowrap;
+            max-width: 100%;
+            text-wrap: balance;
+            overflow-wrap: break-word;
             font-family: var(--font-display);
             font-weight: 500;
             font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
@@ -2290,6 +2292,146 @@
             border-inline-start: 1px solid var(--color-line);
         }
 
+
+        /* ─── Search (inside a filter bar) ─── */
+        .search {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 380px;
+            margin-inline-start: auto;
+        }
+
+        .search input {
+            width: 100%;
+            height: 42px;
+            padding-inline: 42px 16px;
+            border: 0;
+            border-radius: var(--radius-full);
+            background: rgba(0, 0, 0, .25);
+            box-shadow: inset 0 0 0 1px var(--color-line-2);
+            font: inherit;
+            font-size: .92rem;
+            color: var(--color-text);
+            transition: box-shadow var(--dur-fast);
+        }
+
+        .search input::placeholder {
+            color: var(--color-dim);
+        }
+
+        .search input:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .7), 0 0 0 4px rgba(252, 176, 65, .08);
+        }
+
+        .search svg {
+            position: absolute;
+            inset-inline-start: 15px;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translateY(-50%);
+            fill: none;
+            stroke: var(--color-muted);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-dim);
+        }
+
+        .empty-state {
+            padding: var(--card-pad);
+            text-align: center;
+            color: var(--color-muted);
+        }
+
+        /* ─── Documents (downloads drawer + centre) ─── */
+        .docs {
+            display: grid;
+            gap: 8px;
+        }
+
+        .doc {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, .025);
+            box-shadow: inset 0 0 0 1px var(--color-line);
+            transition: box-shadow var(--dur-fast), background-color var(--dur-fast);
+        }
+
+        .doc[hidden] {
+            display: none;
+        }
+
+        .doc:hover {
+            background: rgba(252, 176, 65, .04);
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .35);
+        }
+
+        .doc-type,
+        .doc-access {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-gold-2);
+        }
+
+        .doc-title {
+            font-weight: 500;
+        }
+
+        .doc-title small {
+            display: block;
+            font-size: .8rem;
+            font-weight: 400;
+            color: var(--color-dim);
+        }
+
+        .doc-access {
+            color: var(--color-ok);
+        }
+
+        .doc-access.is-registered {
+            color: var(--color-muted);
+        }
+
+        .doc .link-arrow {
+            font-size: .86rem;
+            color: var(--color-gold-2);
+            white-space: nowrap;
+        }
+
+
+        /* Product family heroes: the name is the headline, the tagline a smaller gold line beneath it */
+        .page-title.is-product {
+            font-size: clamp(2.4rem, 1.5rem + 3vw, 4.4rem);
+        }
+
+        .page-title.is-product .text-gold,
+        .page-title.is-product .text-red {
+            display: block;
+            margin-top: .3em;
+            font-size: .4em;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .page-title.is-product br {
+            display: none;
+        }
+
         /* Modifiers (instead of inline styles) */
         .card-tags.is-flush {
             margin-top: 0;
@@ -3285,6 +3427,22 @@
             .hub-node {
                 font-size: .56rem;
                 padding: 6px 9px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .doc {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 6px 14px;
+            }
+
+            .doc-type {
+                grid-column: 1 / -1;
+            }
+
+            .search {
+                max-width: none;
+                margin-inline-start: 0;
             }
         }
         /* ══ /SHARED:css-responsive ══ */
@@ -4052,7 +4210,9 @@
 
         .readout strong {
             display: inline-block;
-            white-space: nowrap;
+            max-width: 100%;
+            text-wrap: balance;
+            overflow-wrap: break-word;
             font-family: var(--font-display);
             font-weight: 500;
             font-size: clamp(1.9rem, 1.2rem + 2vw, 3rem);
@@ -5568,6 +5728,146 @@
             border-inline-start: 1px solid var(--color-line);
         }
 
+
+        /* ─── Search (inside a filter bar) ─── */
+        .search {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 380px;
+            margin-inline-start: auto;
+        }
+
+        .search input {
+            width: 100%;
+            height: 42px;
+            padding-inline: 42px 16px;
+            border: 0;
+            border-radius: var(--radius-full);
+            background: rgba(0, 0, 0, .25);
+            box-shadow: inset 0 0 0 1px var(--color-line-2);
+            font: inherit;
+            font-size: .92rem;
+            color: var(--color-text);
+            transition: box-shadow var(--dur-fast);
+        }
+
+        .search input::placeholder {
+            color: var(--color-dim);
+        }
+
+        .search input:focus {
+            outline: none;
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .7), 0 0 0 4px rgba(252, 176, 65, .08);
+        }
+
+        .search svg {
+            position: absolute;
+            inset-inline-start: 15px;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            transform: translateY(-50%);
+            fill: none;
+            stroke: var(--color-muted);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            pointer-events: none;
+        }
+
+        .filter-count {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-dim);
+        }
+
+        .empty-state {
+            padding: var(--card-pad);
+            text-align: center;
+            color: var(--color-muted);
+        }
+
+        /* ─── Documents (downloads drawer + centre) ─── */
+        .docs {
+            display: grid;
+            gap: 8px;
+        }
+
+        .doc {
+            display: grid;
+            grid-template-columns: 7.5rem minmax(0, 1fr) auto auto;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, .025);
+            box-shadow: inset 0 0 0 1px var(--color-line);
+            transition: box-shadow var(--dur-fast), background-color var(--dur-fast);
+        }
+
+        .doc[hidden] {
+            display: none;
+        }
+
+        .doc:hover {
+            background: rgba(252, 176, 65, .04);
+            box-shadow: inset 0 0 0 1px rgba(252, 176, 65, .35);
+        }
+
+        .doc-type,
+        .doc-access {
+            font-family: var(--font-mono);
+            font-size: .62rem;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--color-gold-2);
+        }
+
+        .doc-title {
+            font-weight: 500;
+        }
+
+        .doc-title small {
+            display: block;
+            font-size: .8rem;
+            font-weight: 400;
+            color: var(--color-dim);
+        }
+
+        .doc-access {
+            color: var(--color-ok);
+        }
+
+        .doc-access.is-registered {
+            color: var(--color-muted);
+        }
+
+        .doc .link-arrow {
+            font-size: .86rem;
+            color: var(--color-gold-2);
+            white-space: nowrap;
+        }
+
+
+        /* Product family heroes: the name is the headline, the tagline a smaller gold line beneath it */
+        .page-title.is-product {
+            font-size: clamp(2.4rem, 1.5rem + 3vw, 4.4rem);
+        }
+
+        .page-title.is-product .text-gold,
+        .page-title.is-product .text-red {
+            display: block;
+            margin-top: .3em;
+            font-size: .4em;
+            line-height: 1.2;
+            letter-spacing: -.02em;
+        }
+
+        .page-title.is-product br {
+            display: none;
+        }
+
         /* Modifiers (instead of inline styles) */
         .card-tags.is-flush {
             margin-top: 0;
@@ -6565,6 +6865,22 @@
                 padding: 6px 9px;
             }
         }
+
+        @media (max-width: 767.98px) {
+            .doc {
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 6px 14px;
+            }
+
+            .doc-type {
+                grid-column: 1 / -1;
+            }
+
+            .search {
+                max-width: none;
+                margin-inline-start: 0;
+            }
+        }
         /* ══ /SHARED:css-responsive ══ */
 
         /* ═══════════════════════════════════════════════════
@@ -6724,6 +7040,7 @@
 
             <nav class="header-nav" id="headerNav" aria-label="Primary">
                 <button class="nav-mega-btn" id="megaBtn" type="button" aria-expanded="false" aria-controls="megaPanel" data-section="./solutions/">Solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+                <a href="../products/">Products</a>
                 <a href="../velox/">VELOX</a>
                 <a href="../projects/">Projects</a>
                 <a href="../about/">About</a>
@@ -6757,10 +7074,12 @@
         <nav class="site-menu-links" aria-label="Main">
             <a class="site-menu-link" href="../" style="--d:0s"><span class="num">01</span>Home</a>
             <a class="site-menu-link" href="../solutions/" style="--d:.05s"><span class="num">02</span>Solutions</a>
-            <a class="site-menu-link" href="../velox/" style="--d:.1s"><span class="num">03</span>VELOX</a>
-            <a class="site-menu-link" href="../projects/" style="--d:.15s"><span class="num">04</span>Projects</a>
-            <a class="site-menu-link" href="../about/" style="--d:.2s"><span class="num">05</span>About</a>
-            <a class="site-menu-link" href="../contact/" style="--d:.25s"><span class="num">06</span>Contact</a>
+            <a class="site-menu-link" href="../products/" style="--d:.1s"><span class="num">03</span>Products</a>
+            <a class="site-menu-link" href="../velox/" style="--d:.15s"><span class="num">04</span>VELOX</a>
+            <a class="site-menu-link" href="../projects/" style="--d:.2s"><span class="num">05</span>Projects</a>
+            <a class="site-menu-link" href="../downloads/" style="--d:.25s"><span class="num">06</span>Downloads</a>
+            <a class="site-menu-link" href="../about/" style="--d:.3s"><span class="num">07</span>About</a>
+            <a class="site-menu-link" href="../contact/" style="--d:.35s"><span class="num">08</span>Contact</a>
         </nav>
         <div class="site-menu-footer">
             <address class="site-menu-contacts">
@@ -6793,7 +7112,7 @@
         <section class="section" id="panels" aria-labelledby="panelsTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>Control panels</span><h2 class="section-title split" id="panelsTitle">From one villa<br> <span class="text-gold">to 200 panels.</span></h2></div><p class="section-lead reveal">Every VELOX panel integrates seamlessly with ATEÏS PA/VA.</p></div>
-                <div class="grid-2" data-stagger><div class="panel card is-red reveal"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-vita-6100-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-vita-6100-panel.jpg" alt="VELOX VITA 6100 panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX VITA 6100</h3><p>The world's first 4G/IoT analogue-addressable fire alarm panel, ready for VELOX CLOUD, with Bakhoor Mode. EN 54-2 and EN 54-4 certified.</p><div class="card-tags"><span class="chip">4G · IoT</span><span class="chip">Touch screen</span><span class="chip">EN 54-2/4</span></div></div><div class="panel card is-red reveal"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-touch-vt5000-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-touch-vt5000-panel.jpg" alt="VELOX TOUCH VT5000 panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX TOUCH VT5000</h3><p>A touch-screen addressable panel with 1 to 9 loops, up to 32 networked panels and 10 languages including Arabic. Made in the UAE and approved by UAE Civil Defence.</p><div class="card-tags"><span class="chip">1–9 loops</span><span class="chip">32 panels</span><span class="chip">Made in the UAE</span></div></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX 4000 range</h3><p>2, 4 and 8-loop panels, up to 200 panels per network over 20 km, with built-in smoke-control functions, repeaters and BMS gateways.</p><div class="card-tags"><span class="chip">Up to 200 panels</span><span class="chip">20 km</span></div></div><a class="panel card is-red tilt reveal" href="../projects/dubai-civil-defence-hq/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX INT · integrated panel</h3><p>The world's first fully integrated fire alarm control panel, with paging microphone, fire telephone and pro-audio PAVA in one enclosure (BSI Kitemark). First installed at Dubai Civil Defence HQ.</p><span class="link-arrow">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-2" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-vita-6100-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-vita-6100-panel.jpg" alt="VELOX VITA 6100 panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX VITA 6100</h3><p>The world's first 4G/IoT analogue-addressable fire alarm panel, ready for VELOX CLOUD, with Bakhoor Mode. EN 54-2 and EN 54-4 certified.</p><div class="card-tags"><span class="chip">4G · IoT</span><span class="chip">Touch screen</span><span class="chip">EN 54-2/4</span></div><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-touch-vt5000-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-touch-vt5000-panel.jpg" alt="VELOX TOUCH VT5000 panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX TOUCH VT5000</h3><p>A touch-screen addressable panel with 1 to 9 loops, up to 32 networked panels and 10 languages including Arabic. Made in the UAE and approved by UAE Civil Defence.</p><div class="card-tags"><span class="chip">1–9 loops</span><span class="chip">32 panels</span><span class="chip">Made in the UAE</span></div><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX 4000 range</h3><p>2, 4 and 8-loop panels, up to 200 panels per network over 20 km, with built-in smoke-control functions, repeaters and BMS gateways.</p><div class="card-tags"><span class="chip">Up to 200 panels</span><span class="chip">20 km</span></div><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../projects/dubai-civil-defence-hq/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX INT · integrated panel</h3><p>The world's first fully integrated fire alarm control panel, with paging microphone, fire telephone and pro-audio PAVA in one enclosure (BSI Kitemark). First installed at Dubai Civil Defence HQ.</p><span class="link-arrow">Read the case study<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 
@@ -6803,7 +7122,7 @@
         <section class="section" id="devices" aria-labelledby="devicesTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>02</b><i class="dot"></i>Devices</span><h2 class="section-title split" id="devicesTitle">Detect early.<br> <span class="text-gold">Warn clearly.</span></h2></div></div>
-                <div class="grid-3" data-stagger><div class="panel card is-red reveal"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-60000-smart-detector-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-60000-smart-detector.jpg" alt="VELOX 60000 smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>60000 smart detectors</h3><p>Optical and thermal detectors with built-in isolators, 360° smoke entry, a double dust trap and drift compensation. EN 54-5 / EN 54-7.</p></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7" /><path d="M10 21a2 2 0 0 0 4 0" /></svg><h3>Sounders &amp; flashers</h3><p>VERS energy recovery for 2–3 mA consumption, in indoor and IP65 outdoor versions.</p></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>Call points &amp; detectors</h3><p>Addressable manual call points with isolators, duct detectors, beam detectors and the VELOX-720, the first aspirating detector on a normal addressable loop.</p></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>EN 54-24 speakers</h3><p>VELOX speaker ranges for fire-alarm voice systems.</p></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><h3>Fire-man's telephone</h3><p>Secure full-duplex emergency voice communication.</p></div><div class="panel card is-red reveal"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>3D Touch Mimic Panel</h3><p>The world's first mimic panel integrating CCTV and 65+ life-safety systems, UL 864 listed, with VT-GUI 3D graphical software.</p></div></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../images/velox/velox-60000-smart-detector-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../images/velox/velox-60000-smart-detector.jpg" alt="VELOX 60000 smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>60000 smart detectors</h3><p>Optical and thermal detectors with built-in isolators, 360° smoke entry, a double dust trap and drift compensation. EN 54-5 / EN 54-7.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-sounders/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7" /><path d="M10 21a2 2 0 0 0 4 0" /></svg><h3>Sounders &amp; flashers</h3><p>VERS energy recovery for 2–3 mA consumption, in indoor and IP65 outdoor versions.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>Call points &amp; detectors</h3><p>Addressable manual call points with isolators, duct detectors, beam detectors and the VELOX-720, the first aspirating detector on a normal addressable loop.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-speakers/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>EN 54-24 speakers</h3><p>VELOX speaker ranges for fire-alarm voice systems.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-fire-telephone/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><h3>Fire-man's telephone</h3><p>Secure full-duplex emergency voice communication.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>3D Touch Mimic Panel</h3><p>The world's first mimic panel integrating CCTV and 65+ life-safety systems, UL 864 listed, with VT-GUI 3D graphical software.</p><span class="link-arrow">View the family<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 
@@ -6890,6 +7209,8 @@
                         <h3>Company</h3>
                         <ul class="footer-links">
                             <li><a href="../about/">About ATEÏS</a></li>
+                            <li><a href="../products/">Products</a></li>
+                            <li><a href="../downloads/">Downloads</a></li>
                             <li><a href="../projects/">Projects</a></li>
                             <li><a href="../velox/villa/">Villa fire alarms</a></li>
                             <li><a href="../contact/">Contact</a></li>
@@ -7229,21 +7550,34 @@
                 });
             });
 
-            /* ===================== FILTERS (chips [data-filter] show the [data-tags] items that match) ===================== */
+            /* ===================== FILTERS + SEARCH ===================== */
+            // A [data-filters="#list"] bar: chips [data-filter] show the [data-tags] items of #list that match, an optional
+            // input[data-search] narrows them by text, [data-count] shows how many are shown and [data-empty] shows when none.
             document.querySelectorAll('[data-filters]').forEach(function (bar) {
-                var items = [].slice.call(document.querySelectorAll(bar.getAttribute('data-filters') + ' [data-tags]'));
+                var list = document.querySelector(bar.getAttribute('data-filters'));
+                var items = [].slice.call(list.querySelectorAll('[data-tags]'));
                 var chips = [].slice.call(bar.querySelectorAll('[data-filter]'));
+                var search = bar.querySelector('[data-search]'), count = bar.querySelector('[data-count]'), empty = list.querySelector('[data-empty]');
+                var tag = 'all', texts = items.map(function (it) { return it.textContent.toLowerCase(); });
+                function apply(animate) {
+                    var q = search ? search.value.trim().toLowerCase() : '', shown = 0;
+                    items.forEach(function (it, k) {
+                        var show = (tag === 'all' || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + tag + ' ') > -1) && (!q || texts[k].indexOf(q) > -1);
+                        var was = !it.hidden; it.hidden = !show;
+                        if (show) { shown++; if (animate && !was && !reduced) it.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' }); }
+                    });
+                    if (count) count.textContent = shown;
+                    if (empty) empty.hidden = shown > 0;
+                }
                 chips.forEach(function (c) {
                     c.addEventListener('click', function () {
-                        var f = c.getAttribute('data-filter');
+                        tag = c.getAttribute('data-filter');
                         chips.forEach(function (o) { o.setAttribute('aria-pressed', String(o === c)); });
-                        items.forEach(function (it) {
-                            var show = f === 'all' || (' ' + it.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
-                            it.hidden = !show;
-                            if (show && !reduced) it.animate([{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' });
-                        });
+                        apply(true);
                     });
                 });
+                if (search) search.addEventListener('input', function () { apply(false); });
+                apply(false);
             });
 
             /* ===================== CONTACT FORM → WhatsApp / email (nothing is posted to a server) ===================== */
