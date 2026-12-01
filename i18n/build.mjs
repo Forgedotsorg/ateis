@@ -95,6 +95,11 @@ for (const p of PAGES.filter(p => p)) {
   const have = blocksOf(html);
   for (const name of SHARED.keys()) if (!have.has(name)) fail(p + 'index.html is missing the SHARED:' + name + ' markers');
   for (const name of have.keys()) if (!SHARED.has(name)) fail(p + 'index.html has SHARED:' + name + ', which index.html does not define');
+  // every marker exactly once: a stray or doubled marker leaves copied code outside the blocks, which the sync never cleans
+  for (const name of SHARED.keys()) for (const mk of [' ══ SHARED:' + name + ' ══ ', ' ══ /SHARED:' + name + ' ══ ']) {
+    const n = html.split(mk).length - 1;
+    if (n !== 1) fail(p + 'index.html has' + mk.replace(/ ══ /g, ' ') + n + ' times (expected once)');
+  }
   const synced = html.replace(BLOCK_RE, (m, open, name, body, close) => open + adapt(SHARED.get(name), p) + close);
   if (synced !== html) {
     drift++;
