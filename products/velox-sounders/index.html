@@ -11,12 +11,16 @@
     <title>VELOX Sounders, Flashers &amp; Call Points | ATEÏS Middle East</title>
     <meta name="description"
         content="Addressable sounders, flashers, beacons, sounder bases, manual call points and remote indicators; 403xx models draw only 2–3 mA with VERS.">
+    <meta name="keywords"
+        content="VELOX sounders, addressable sounder, flasher, manual call point, VERS, low-current sounder, VELOX, ATEÏS">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="ATEÏS Middle East FZCO">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/products/velox-sounders/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/products/velox-sounders/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/products/velox-sounders/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VELOX Sounders, Flashers &amp; Call Points — ATEÏS">
+    <meta property="og:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="en_AE">
     <meta property="og:locale:alternate" content="ar_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="Addressable sounders, flashers, beacons, sounder bases, manual call points and remote indicators; 403xx models draw only 2–3 mA with VERS.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="VELOX Sounders, Flashers &amp; Call Points — ATEÏS">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -56,17 +60,27 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebPage",
+          "@type": "ItemPage",
           "@id": "https://ateis.forgedots.website/products/velox-sounders/#webpage",
           "url": "https://ateis.forgedots.website/products/velox-sounders/",
           "name": "VELOX Sounders, Flashers & Call Points | ATEÏS Middle East",
+          "description": "Addressable sounders, flashers, beacons, sounder bases, manual call points and remote indicators; 403xx models draw only 2–3 mA with VERS.",
           "isPartOf": {
             "@id": "https://ateis.forgedots.website/#website"
           },
           "about": {
             "@id": "https://ateis.forgedots.website/#org"
           },
-          "inLanguage": "en"
+          "inLanguage": "en",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://ateis.forgedots.website/images/products/velox-sounders/velox-sounders-1.jpg",
+            "width": 720,
+            "height": 555
+          },
+          "breadcrumb": {
+            "@id": "https://ateis.forgedots.website/products/velox-sounders/#breadcrumb"
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {
@@ -4107,7 +4136,7 @@
                     <p class="section-lead reveal" style="--d:.3s">VELOX notification devices connect to the addressable fire loop. The 403xx series uses the patented VELOX Energy Recovery System (VERS), which stores the sounder&#x27;s kinetic energy in a super-capacitor, so sounders and flashers draw only 2–3 mA. The range also covers sounder-beacons, call points, sounder bases and remote indicators.</p>
                     <div class="btn-actions reveal" style="--d:.45s"><a class="btn btn-lg btn-primary" href="../../contact/"><span class="hover-roll-text" data-text="Request a quote"><span>Request a quote</span></span><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><button class="btn btn-lg btn-glass" type="button" data-ask="VELOX fire alarms"><span class="hover-roll-text" data-text="Ask our assistant"><span>Ask our assistant</span></span></button></div>
                 </div>
-                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-1.jpg" alt="VELOX 403xx sounder and flasher" width="720" height="555" fetchpriority="high"></picture></figure></div>
+                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-1-800.webp 800w, ../../images/products/velox-sounders/velox-sounders-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-1.jpg" alt="VELOX 403xx sounder and flasher" width="720" height="555" fetchpriority="high"></picture></figure></div>
             </div>
             <div class="container"><div class="readouts reveal"><div class="readout"><strong class="text-gold">2–3 mA</strong><span>403xx sounder / flasher current</span></div><div class="readout"><strong class="text-gold">80%</strong><span>Energy saved by VERS (up to)</span></div><div class="readout"><strong class="text-gold">32</strong><span>Tones on 30000 / 41000 sounders</span></div><div class="readout"><strong class="text-gold">&lt; 2 s</strong><span>Call point response</span></div></div></div>
         </section>
@@ -4118,7 +4147,7 @@
         <section class="section" id="overview" aria-labelledby="overviewTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>Overview</span><h2 class="section-title split" id="overviewTitle">What it<br> <span class="text-red">does.</span></h2></div></div>
-                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>Patented VERS redirects the sounder&#x27;s kinetic energy to a super-capacitor, saving up to 80% of wasted energy.</li><li>403xx sounders, sounder-flashers and flashers draw only 2–3 mA.</li><li>403xx tri-colour status LED; tone, volume and flash rate selectable from the panel or manually.</li><li>403xx flasher lens covers 9 × 9 m wall-mounted or 6 × 6 m ceiling-mounted at 2.4 m height.</li><li>30000 series sounder-beacons and beacons run from the panel&#x27;s auxiliary output or any EN 54-4 power supply, and use VTC (Variable Time Communication) to keep all sounders synchronised.</li><li>41000 series sounder-beacons are fully loop powered on the VELOX loop with 1.5 mm² cable, cutting wiring cost in hotels and malls.</li><li>30000 and 41000 sounders offer 32 tones plus an override tone, IP65 deep bases and twist-and-lock bayonet mounting.</li><li>40800 manual call points use a transparent plastic window instead of breaking glass, with key reset and response in under 2 seconds.</li><li>40200 sounder base uses no address of its own, offers 4 tones and 4 volume levels, and can drive a remote indicator.</li><li>3330 remote indicator repeats a detector&#x27;s alarm with a red lens, for wall or ceiling mounting.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-2-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-2.jpg" alt="VELOX 41000 series loop-powered sounder-beacon" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
+                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>Patented VERS redirects the sounder&#x27;s kinetic energy to a super-capacitor, saving up to 80% of wasted energy.</li><li>403xx sounders, sounder-flashers and flashers draw only 2–3 mA.</li><li>403xx tri-colour status LED; tone, volume and flash rate selectable from the panel or manually.</li><li>403xx flasher lens covers 9 × 9 m wall-mounted or 6 × 6 m ceiling-mounted at 2.4 m height.</li><li>30000 series sounder-beacons and beacons run from the panel&#x27;s auxiliary output or any EN 54-4 power supply, and use VTC (Variable Time Communication) to keep all sounders synchronised.</li><li>41000 series sounder-beacons are fully loop powered on the VELOX loop with 1.5 mm² cable, cutting wiring cost in hotels and malls.</li><li>30000 and 41000 sounders offer 32 tones plus an override tone, IP65 deep bases and twist-and-lock bayonet mounting.</li><li>40800 manual call points use a transparent plastic window instead of breaking glass, with key reset and response in under 2 seconds.</li><li>40200 sounder base uses no address of its own, offers 4 tones and 4 volume levels, and can drive a remote indicator.</li><li>3330 remote indicator repeats a detector&#x27;s alarm with a red lens, for wall or ceiling mounting.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-2-800.webp 800w, ../../images/products/velox-sounders/velox-sounders-2-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-2.jpg" alt="VELOX 41000 series loop-powered sounder-beacon" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
             </div>
         </section>
 
@@ -4158,7 +4187,7 @@
         <section class="section" id="related" aria-labelledby="relatedTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>05</b><i class="dot"></i>Related</span><h2 class="section-title split" id="relatedTitle">Works well<br> <span class="text-red">together.</span></h2></div></div>
-                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-detectors/velox-detectors-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-detectors/velox-detectors-1.jpg" alt="VELOX 60000 series smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Smart Detectors</h3><p>Loop-powered addressable smoke and heat detectors with built-in isolators, plus beam, duct and aspirating detection for VELOX loops.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-modules/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-modules/velox-modules-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-modules/velox-modules-1.jpg" alt="VELOX addressable input/output module" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Modules, Interfaces &amp; Tools</h3><p>Loop-powered I/O, mini and multi-channel modules, a shop interface, IP and BMS gateways, and handheld and PC loop programming tools.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX VITA 6100</h3><p>Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-detectors/velox-detectors-1-800.webp 800w, ../../images/products/velox-detectors/velox-detectors-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-detectors/velox-detectors-1.jpg" alt="VELOX 60000 series smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Smart Detectors</h3><p>Loop-powered addressable smoke and heat detectors with built-in isolators, plus beam, duct and aspirating detection for VELOX loops.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-modules/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-modules/velox-modules-1-800.webp 800w, ../../images/products/velox-modules/velox-modules-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-modules/velox-modules-1.jpg" alt="VELOX addressable input/output module" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Modules, Interfaces &amp; Tools</h3><p>Loop-powered I/O, mini and multi-channel modules, a shop interface, IP and BMS gateways, and handheld and PC loop programming tools.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-800.webp 800w, ../../images/products/velox-vita/velox-vita-1-1200.webp 1200w, ../../images/products/velox-vita/velox-vita-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX VITA 6100</h3><p>Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 

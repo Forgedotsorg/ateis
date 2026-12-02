@@ -241,8 +241,21 @@ function arabicPage(p, src) {
   const ld = JSON.parse(src.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const title = strip(html.match(/<title>([\s\S]*?)<\/title>/)[1]);
   const toAr = u => typeof u === 'string' && u.startsWith(url) ? arUrl + u.slice(url.length) : u;
+  const desc = strip((html.match(/<meta name="description"\s+content="([^"]*)"/) || [, ''])[1]);
+  const arLink = u => typeof u === 'string' && u.startsWith(DOMAIN) && !u.startsWith(DOMAIN + 'ar/') ? u.replace(DOMAIN, DOMAIN + 'ar/') : u;
   for (const node of ld['@graph']) {
-    if (node['@type'] === 'WebPage') { node['@id'] = toAr(node['@id']); node.url = arUrl; node.name = title; node.inLanguage = 'ar'; }
+    // the page node: WebPage or a subtype (AboutPage, ContactPage, CollectionPage, ItemPage); FAQPage is handled below
+    if (/Page$/.test(node['@type']) && node['@type'] !== 'FAQPage') {
+      node['@id'] = toAr(node['@id']); node.url = arUrl; node.name = title; node.inLanguage = 'ar';
+      if (node.description) node.description = desc;
+      if (node.breadcrumb) node.breadcrumb = { '@id': toAr(node.breadcrumb['@id']) };
+      const list = node.mainEntity && node.mainEntity['@type'] === 'ItemList' ? node.mainEntity : null;
+      if (list) for (const it of list.itemListElement) { it.name = tr(it.name, 'ld') ?? it.name; if (it.url) it.url = arLink(it.url); }
+    }
+    if (node['@type'] === 'Organization' && node.hasOfferCatalog) {
+      node.hasOfferCatalog.name = tr(node.hasOfferCatalog.name, 'ld') ?? node.hasOfferCatalog.name;
+      for (const o of node.hasOfferCatalog.itemListElement) { o.itemOffered.name = tr(o.itemOffered.name, 'ld') ?? o.itemOffered.name; o.itemOffered.url = arLink(o.itemOffered.url); }
+    }
     if (node['@type'] === 'BreadcrumbList') {
       node['@id'] = toAr(node['@id']);
       for (const it of node.itemListElement) { it.name = tr(it.name, 'ld') ?? it.name; if (it.item) it.item = it.item.replace(DOMAIN, DOMAIN + 'ar/'); }

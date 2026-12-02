@@ -11,12 +11,16 @@
     <title>VELOX لكشف الحريق والإنذار | صُنع في دبي | ATEÏS Middle East</title>
     <meta name="description"
         content="VELOX لكشف الحريق والإنذار الذكي من ATEÏS: لوحة VITA بتقنية 4G، وTOUCH VT5000، ولوحات متكاملة للحريق + PAVA، وكواشف ذكية وBakhoor Mode. صُنع في دبي.">
+    <meta name="keywords"
+        content="VELOX، إنذار الحريق VELOX، كشف الحريق في الإمارات، إنذار حريق معنون، صُنع في دبي، VELOX TOUCH، VELOX VITA، Bakhoor Mode">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="⁦ATEÏS Middle East FZCO⁩">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/ar/velox/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/velox/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/velox/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VELOX — كشف الحريق الذكي، صُنع في دبي">
+    <meta property="og:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="ar_AE">
     <meta property="og:locale:alternate" content="en_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="VELOX لكشف الحريق والإنذار الذكي من ATEÏS: لوحة VITA بتقنية 4G، وTOUCH VT5000، ولوحات متكاملة للحريق + PAVA، وكواشف ذكية وBakhoor Mode. صُنع في دبي.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="VELOX — كشف الحريق الذكي، صُنع في دبي">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -60,13 +64,23 @@
       "@id": "https://ateis.forgedots.website/ar/velox/#webpage",
       "url": "https://ateis.forgedots.website/ar/velox/",
       "name": "VELOX لكشف الحريق والإنذار | صُنع في دبي | ATEÏS Middle East",
+      "description": "VELOX لكشف الحريق والإنذار الذكي من ATEÏS: لوحة VITA بتقنية 4G، وTOUCH VT5000، ولوحات متكاملة للحريق + PAVA، وكواشف ذكية وBakhoor Mode. صُنع في دبي.",
       "isPartOf": {
         "@id": "https://ateis.forgedots.website/#website"
       },
       "about": {
         "@id": "https://ateis.forgedots.website/#org"
       },
-      "inLanguage": "ar"
+      "inLanguage": "ar",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ateis.forgedots.website/images/velox/velox-vita-6100-panel.jpg",
+        "width": 720,
+        "height": 555
+      },
+      "breadcrumb": {
+        "@id": "https://ateis.forgedots.website/ar/velox/#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -902,8 +916,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1817,6 +1833,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2061,7 +2089,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3984,7 +4013,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {
@@ -4152,7 +4181,7 @@
         <section class="section" id="panels" aria-labelledby="panelsTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>لوحات التحكم</span><h2 class="section-title split" id="panelsTitle">من فيلا واحدة<br> <span class="text-gold">إلى 200 لوحة.</span></h2></div><p class="section-lead reveal">تتكامل كل لوحة VELOX بسلاسة مع أنظمة PA/VA من ATEÏS.</p></div>
-                <div class="grid-2" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-vita-6100-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-vita-6100-panel.jpg" alt="لوحة VELOX VITA 6100" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX VITA 6100</h3><p>أول لوحة إنذار حريق تناظرية قابلة للعنونة تعمل بتقنية 4G/IoT في العالم، جاهزة لـ VELOX CLOUD، ومزوّدة بـ Bakhoor Mode. معتمدة وفق EN 54-2 وEN 54-4.</p><div class="card-tags"><span class="chip">⁦4G · IoT⁩</span><span class="chip">شاشة لمس</span><span class="chip">EN 54-2/4</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-touch-vt5000-panel-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-touch-vt5000-panel.jpg" alt="لوحة VELOX TOUCH VT5000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX TOUCH VT5000</h3><p>لوحة قابلة للعنونة بشاشة لمس، من 1 إلى 9 حلقات، وحتى 32 لوحة متصلة بالشبكة، و10 لغات منها العربية. صُنعت في الإمارات ومعتمدة من الدفاع المدني الإماراتي.</p><div class="card-tags"><span class="chip">1–9 حلقات</span><span class="chip">32 لوحة</span><span class="chip">صُنع في الإمارات</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>مجموعة VELOX 4000</h3><p>لوحات بحلقتين و4 و8 حلقات، وحتى 200 لوحة لكل شبكة على مسافة 20 km، مع وظائف مدمجة للتحكم في الدخان ولوحات تكرار وبوابات BMS.</p><div class="card-tags"><span class="chip">حتى 200 لوحة</span><span class="chip">⁦20 km⁩</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../projects/dubai-civil-defence-hq/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX INT · لوحة متكاملة</h3><p>أول لوحة تحكم في إنذار الحريق متكاملة بالكامل في العالم، تضم ميكروفون نداء وهاتف إطفاء ونظام PAVA بصوتيات احترافية في هيكل واحد (BSI Kitemark). رُكّبت لأول مرة في المقر الرئيسي للدفاع المدني في دبي.</p><span class="link-arrow">اقرأ دراسة الحالة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-2" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-vita-6100-panel-800.webp 800w, ../../images/velox/velox-vita-6100-panel-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-vita-6100-panel.jpg" alt="لوحة VELOX VITA 6100" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX VITA 6100</h3><p>أول لوحة إنذار حريق تناظرية قابلة للعنونة تعمل بتقنية 4G/IoT في العالم، جاهزة لـ VELOX CLOUD، ومزوّدة بـ Bakhoor Mode. معتمدة وفق EN 54-2 وEN 54-4.</p><div class="card-tags"><span class="chip">⁦4G · IoT⁩</span><span class="chip">شاشة لمس</span><span class="chip">EN 54-2/4</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-touch-vt5000-panel-725.webp 725w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-touch-vt5000-panel.jpg" alt="لوحة VELOX TOUCH VT5000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><h3>VELOX TOUCH VT5000</h3><p>لوحة قابلة للعنونة بشاشة لمس، من 1 إلى 9 حلقات، وحتى 32 لوحة متصلة بالشبكة، و10 لغات منها العربية. صُنعت في الإمارات ومعتمدة من الدفاع المدني الإماراتي.</p><div class="card-tags"><span class="chip">1–9 حلقات</span><span class="chip">32 لوحة</span><span class="chip">صُنع في الإمارات</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>مجموعة VELOX 4000</h3><p>لوحات بحلقتين و4 و8 حلقات، وحتى 200 لوحة لكل شبكة على مسافة 20 km، مع وظائف مدمجة للتحكم في الدخان ولوحات تكرار وبوابات BMS.</p><div class="card-tags"><span class="chip">حتى 200 لوحة</span><span class="chip">⁦20 km⁩</span></div><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../projects/dubai-civil-defence-hq/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>VELOX INT · لوحة متكاملة</h3><p>أول لوحة تحكم في إنذار الحريق متكاملة بالكامل في العالم، تضم ميكروفون نداء وهاتف إطفاء ونظام PAVA بصوتيات احترافية في هيكل واحد (BSI Kitemark). رُكّبت لأول مرة في المقر الرئيسي للدفاع المدني في دبي.</p><span class="link-arrow">اقرأ دراسة الحالة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 
@@ -4162,7 +4191,7 @@
         <section class="section" id="devices" aria-labelledby="devicesTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>02</b><i class="dot"></i>الأجهزة</span><h2 class="section-title split" id="devicesTitle">اكتشاف مبكر.<br> <span class="text-gold">وتحذير واضح.</span></h2></div></div>
-                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-60000-smart-detector-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-60000-smart-detector.jpg" alt="كاشف VELOX 60000 الذكي" width="720" height="555" loading="lazy" decoding="async"></picture></figure><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>كواشف 60000 الذكية</h3><p>كواشف بصرية وحرارية مزوّدة بعوازل مدمجة، ومدخل دخان بزاوية 360°، ومصيدة غبار مزدوجة، وتعويض الانحراف. EN 54-5 / EN 54-7.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-sounders/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7" /><path d="M10 21a2 2 0 0 0 4 0" /></svg><h3>صفارات وأضواء وامضة</h3><p>تقنية VERS لاستعادة الطاقة لاستهلاك 2–3 mA، بإصدارات داخلية وخارجية بمعيار IP65.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>نقاط النداء والكواشف</h3><p>نقاط نداء يدوية قابلة للعنونة مزوّدة بعوازل، وكواشف للمجاري الهوائية، وكواشف شعاعية، وVELOX-720، أول كاشف شفط على حلقة عادية قابلة للعنونة.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-speakers/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>مكبرات صوت EN 54-24</h3><p>مجموعات مكبرات صوت VELOX لأنظمة الإنذار الصوتي للحريق.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-fire-telephone/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><h3>هاتف رجال الإطفاء</h3><p>اتصال صوتي آمن ثنائي الاتجاه بالكامل في حالات الطوارئ.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>لوحة المحاكاة اللمسية ثلاثية الأبعاد</h3><p>أول لوحة محاكاة في العالم تدمج أنظمة المراقبة بالكاميرات وأكثر من 65 نظاماً من أنظمة السلامة، مدرجة وفق UL 864، مع برنامج VT-GUI للرسوم ثلاثية الأبعاد.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/velox/velox-60000-smart-detector-800.webp 800w, ../../images/velox/velox-60000-smart-detector-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/velox/velox-60000-smart-detector.jpg" alt="كاشف VELOX 60000 الذكي" width="720" height="555" loading="lazy" decoding="async"></picture></figure><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>كواشف 60000 الذكية</h3><p>كواشف بصرية وحرارية مزوّدة بعوازل مدمجة، ومدخل دخان بزاوية 360°، ومصيدة غبار مزدوجة، وتعويض الانحراف. EN 54-5 / EN 54-7.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-sounders/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10a6 6 0 0 1 12 0c0 6 3 7 3 7H3s3-1 3-7" /><path d="M10 21a2 2 0 0 0 4 0" /></svg><h3>صفارات وأضواء وامضة</h3><p>تقنية VERS لاستعادة الطاقة لاستهلاك 2–3 mA، بإصدارات داخلية وخارجية بمعيار IP65.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-detectors/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /><path d="M12 4v2M12 18v2" /></svg><h3>نقاط النداء والكواشف</h3><p>نقاط نداء يدوية قابلة للعنونة مزوّدة بعوازل، وكواشف للمجاري الهوائية، وكواشف شعاعية، وVELOX-720، أول كاشف شفط على حلقة عادية قابلة للعنونة.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-speakers/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2" /><circle cx="12" cy="14" r="3.5" /><circle cx="12" cy="7" r="1" /></svg><h3>مكبرات صوت EN 54-24</h3><p>مجموعات مكبرات صوت VELOX لأنظمة الإنذار الصوتي للحريق.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-fire-telephone/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg><h3>هاتف رجال الإطفاء</h3><p>اتصال صوتي آمن ثنائي الاتجاه بالكامل في حالات الطوارئ.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../products/velox-4000/"><svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2" /><rect x="7" y="6" width="10" height="6" rx="1" /><path d="M8 16h2M14 16h2" /></svg><h3>لوحة المحاكاة اللمسية ثلاثية الأبعاد</h3><p>أول لوحة محاكاة في العالم تدمج أنظمة المراقبة بالكاميرات وأكثر من 65 نظاماً من أنظمة السلامة، مدرجة وفق UL 864، مع برنامج VT-GUI للرسوم ثلاثية الأبعاد.</p><span class="link-arrow">عرض العائلة<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 

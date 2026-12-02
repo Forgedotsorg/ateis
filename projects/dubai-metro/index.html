@@ -10,13 +10,17 @@
   ═══════════════════════════════════════════════════ -->
     <title>Dubai Metro Case Study | Mass Notification | ATEÏS</title>
     <meta name="description"
-        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, amplifiers, touch-screen paging consoles and Messenger line arrays across 47 stations networked over IP.">
+        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, touch-screen paging consoles and Messenger line arrays, 47 stations networked over IP.">
+    <meta name="keywords"
+        content="Dubai Metro, mass notification, metro PA/VA, IDA4, Messenger line arrays, ATEÏS case study">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="ATEÏS Middle East FZCO">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/projects/dubai-metro/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/projects/dubai-metro/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/projects/dubai-metro/">
@@ -34,21 +38,21 @@
     <meta property="og:url" content="https://ateis.forgedots.website/projects/dubai-metro/">
     <meta property="og:title" content="Dubai Metro — ATEÏS case study">
     <meta property="og:description"
-        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, amplifiers, touch-screen paging consoles and Messenger line arrays across 47 stations networked over IP.">
+        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, touch-screen paging consoles and Messenger line arrays, 47 stations networked over IP.">
     <meta property="og:image" content="https://ateis.forgedots.website/images/og-image.jpg">
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dubai Metro — ATEÏS case study">
+    <meta property="og:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="en_AE">
     <meta property="og:locale:alternate" content="ar_AE">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dubai Metro — ATEÏS case study">
     <meta name="twitter:description"
-        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, amplifiers, touch-screen paging consoles and Messenger line arrays across 47 stations networked over IP.">
+        content="ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, touch-screen paging consoles and Messenger line arrays, 47 stations networked over IP.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="Dubai Metro — ATEÏS case study">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -60,13 +64,23 @@
           "@id": "https://ateis.forgedots.website/projects/dubai-metro/#webpage",
           "url": "https://ateis.forgedots.website/projects/dubai-metro/",
           "name": "Dubai Metro Case Study | Mass Notification | ATEÏS",
+          "description": "ATEÏS mass notification for Dubai Metro: the IDA4 PA/VA system, touch-screen paging consoles and Messenger line arrays, 47 stations networked over IP.",
           "isPartOf": {
             "@id": "https://ateis.forgedots.website/#website"
           },
           "about": {
             "@id": "https://ateis.forgedots.website/#org"
           },
-          "inLanguage": "en"
+          "inLanguage": "en",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://ateis.forgedots.website/images/projects/dubai-metro.jpg",
+            "width": 800,
+            "height": 600
+          },
+          "breadcrumb": {
+            "@id": "https://ateis.forgedots.website/projects/dubai-metro/#breadcrumb"
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {

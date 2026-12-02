@@ -11,12 +11,16 @@
     <title>مكبرات الصوت البوقية والإسقاطية | ATEÏS Middle East</title>
     <meta name="description"
         content="أبواق ارتدادية وأبواق موسيقية ثنائية المسار مقاومة للعوامل الجوية، وأجهزة إسقاط صوت بلاستيكية، وصناديق بحرية للمواقع الخارجية والصناعية والرطبة.">
+    <meta name="keywords"
+        content="مكبرات صوت بوقية، مكبرات صوت إسقاطية، مكبرات صوت مقاومة للطقس، مكبرات صوت بحرية، بوق EN 54-24، ATEÏS Middle East">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="⁦ATEÏS Middle East FZCO⁩">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/ar/products/horn-projector-speakers/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/products/horn-projector-speakers/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/products/horn-projector-speakers/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="مكبرات الصوت البوقية والإسقاطية — ATEÏS">
+    <meta property="og:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="ar_AE">
     <meta property="og:locale:alternate" content="en_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="أبواق ارتدادية وأبواق موسيقية ثنائية المسار مقاومة للعوامل الجوية، وأجهزة إسقاط صوت بلاستيكية، وصناديق بحرية للمواقع الخارجية والصناعية والرطبة.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="مكبرات الصوت البوقية والإسقاطية — ATEÏS">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -56,17 +60,27 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
+      "@type": "ItemPage",
       "@id": "https://ateis.forgedots.website/ar/products/horn-projector-speakers/#webpage",
       "url": "https://ateis.forgedots.website/ar/products/horn-projector-speakers/",
       "name": "مكبرات الصوت البوقية والإسقاطية | ATEÏS Middle East",
+      "description": "أبواق ارتدادية وأبواق موسيقية ثنائية المسار مقاومة للعوامل الجوية، وأجهزة إسقاط صوت بلاستيكية، وصناديق بحرية للمواقع الخارجية والصناعية والرطبة.",
       "isPartOf": {
         "@id": "https://ateis.forgedots.website/#website"
       },
       "about": {
         "@id": "https://ateis.forgedots.website/#org"
       },
-      "inLanguage": "ar"
+      "inLanguage": "ar",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ateis.forgedots.website/images/products/horn-projector-speakers/horn-projector-speakers-1.jpg",
+        "width": 500,
+        "height": 350
+      },
+      "breadcrumb": {
+        "@id": "https://ateis.forgedots.website/ar/products/horn-projector-speakers/#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {

@@ -8,15 +8,19 @@
     <!-- ═══════════════════════════════════════════════════
        SEO
   ═══════════════════════════════════════════════════ -->
-    <title>VELOX TOUCH VT5000 | لوحة إنذار حريق تعمل باللمس، حتى 9 حلقات | ATEÏS</title>
+    <title>VELOX TOUCH VT5000 | لوحة إنذار حريق باللمس، 1–9 حلقات | ATEÏS</title>
     <meta name="description"
         content="لوحة قابلة للعنونة بشاشة لمس من 1 إلى 9 حلقات وأكثر من 2,000 جهاز، قابلة للربط الشبكي حتى 32 لوحة، مع برنامج الرسوميات ثلاثية الأبعاد VT-GUI.">
+    <meta name="keywords"
+        content="VELOX TOUCH، VT5000، لوحة إنذار حريق باللمس، لوحة حريق معنونة، VT-GUI، VELOX، ATEÏS">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="⁦ATEÏS Middle East FZCO⁩">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/ar/products/velox-touch/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/products/velox-touch/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/products/velox-touch/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VELOX TOUCH VT5000 — ATEÏS">
+    <meta property="og:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="ar_AE">
     <meta property="og:locale:alternate" content="en_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="لوحة قابلة للعنونة بشاشة لمس من 1 إلى 9 حلقات وأكثر من 2,000 جهاز، قابلة للربط الشبكي حتى 32 لوحة، مع برنامج الرسوميات ثلاثية الأبعاد VT-GUI.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="VELOX TOUCH VT5000 — ATEÏS">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — نقود الابتكار في سلامة الأرواح. أنظمة PA/VA والإنذار الصوتي ومكبرات صوت EN 54-24 وكشف الحريق من VELOX.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -56,17 +60,27 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebPage",
+      "@type": "ItemPage",
       "@id": "https://ateis.forgedots.website/ar/products/velox-touch/#webpage",
       "url": "https://ateis.forgedots.website/ar/products/velox-touch/",
-      "name": "VELOX TOUCH VT5000 | لوحة إنذار حريق تعمل باللمس، حتى 9 حلقات | ATEÏS",
+      "name": "VELOX TOUCH VT5000 | لوحة إنذار حريق باللمس، 1–9 حلقات | ATEÏS",
+      "description": "لوحة قابلة للعنونة بشاشة لمس من 1 إلى 9 حلقات وأكثر من 2,000 جهاز، قابلة للربط الشبكي حتى 32 لوحة، مع برنامج الرسوميات ثلاثية الأبعاد VT-GUI.",
       "isPartOf": {
         "@id": "https://ateis.forgedots.website/#website"
       },
       "about": {
         "@id": "https://ateis.forgedots.website/#org"
       },
-      "inLanguage": "ar"
+      "inLanguage": "ar",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://ateis.forgedots.website/images/products/velox-touch/velox-touch-1.jpg",
+        "width": 720,
+        "height": 555
+      },
+      "breadcrumb": {
+        "@id": "https://ateis.forgedots.website/ar/products/velox-touch/#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {
@@ -4147,7 +4176,7 @@
                     <p class="section-lead reveal" style="--d:.3s">VELOX TOUCH VT5000 هي لوحة تحكم في إنذار الحريق بشاشة لمس ومعالج 32 بت، تتوسع من حلقة واحدة إلى تسع حلقات ضمن الحاوية المدمجة نفسها، وتتعامل مع أكثر من 2,000 جهاز. ويمكن لما يصل إلى 32 لوحة مشاركة شبكة VELOX المتسامحة مع الأعطال، ويجمع برنامج VT-GUI 3D أنظمة الحريق وأنظمة المبنى على خريطة ثلاثية الأبعاد واحدة.</p>
                     <div class="btn-actions reveal" style="--d:.45s"><a class="btn btn-lg btn-primary" href="../../contact/"><span class="hover-roll-text" data-text="اطلب عرض سعر"><span>اطلب عرض سعر</span></span><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><button class="btn btn-lg btn-glass" type="button" data-ask="أنظمة إنذار الحريق VELOX"><span class="hover-roll-text" data-text="اسأل مساعدنا"><span>اسأل مساعدنا</span></span></button></div>
                 </div>
-                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../../images/products/velox-touch/velox-touch-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-touch/velox-touch-1.jpg" alt="لوحة التحكم بإنذار الحريق VELOX TOUCH VT5000" width="720" height="555" fetchpriority="high"></picture></figure></div>
+                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../../images/products/velox-touch/velox-touch-1-800.webp 800w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-touch/velox-touch-1.jpg" alt="لوحة التحكم بإنذار الحريق VELOX TOUCH VT5000" width="720" height="555" fetchpriority="high"></picture></figure></div>
             </div>
             <div class="container"><div class="readouts reveal"><div class="readout"><strong class="text-gold">1–9</strong><span>الحلقات لكل لوحة</span></div><div class="readout"><strong class="text-gold">2,000+</strong><span>الأجهزة لكل لوحة</span></div><div class="readout"><strong class="text-gold">32</strong><span>اللوحات المتصلة بالشبكة</span></div><div class="readout"><strong class="text-gold">65+</strong><span>الأنظمة المدمجة عبر VT-GUI</span></div></div></div>
         </section>
@@ -4158,7 +4187,7 @@
         <section class="section" id="overview" aria-labelledby="overviewTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>نظرة عامة</span><h2 class="section-title split" id="overviewTitle">ما الذي<br> <span class="text-red">يقدّمه.</span></h2></div></div>
-                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>لوحة معنونة بمعالج دقيق 32 بت مع اتصال TCP/IP.</li><li>حلقة واحدة مدمجة، قابلة للتوسعة إلى تسع حلقات (حلقتان لكل بطاقة حلقات) ضمن الحاوية نفسها.</li><li>حتى 240 جهازاً لكل حلقة وأكثر من 2,000 جهاز لكل لوحة.</li><li>حتى 32 لوحة على شبكة VELOX المتسامحة مع الأعطال.</li><li>حتى 192 وظيفة منطقية بين الأجهزة واللوحات؛ 192 منطقة برمجية.</li><li>شاشة لمس TFT مقاس 4.3" (480 × 272) بعشر لغات، منها العربية والإنجليزية والتركية.</li><li>لوحة LED اختيارية لـ 56 منطقة؛ سجل أحداث يتسع حتى 850 حدثاً.</li><li>إمكانات المراقبة والربط الشبكي عبر VELOX Cloud.</li><li>يدمج برنامج VT-GUI 3D أكثر من 65 نظاماً من أنظمة السلامة والأمن، مثل CCTV والتحكم في الدخول وBMS وإنارة الطوارئ، على خرائط ثلاثية وثنائية الأبعاد.</li><li>يوفر VT-GUI إدارة جدار الفيديو، وعدداً غير محدود من العملاء، ودعماً احتياطياً كاملاً مع خوادم التعافي من الكوارث.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../../images/products/velox-touch/velox-touch-2-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-touch/velox-touch-2.jpg" alt="لوحة إنذار حريق VELOX TOUCH بشاشة لمس" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
+                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>لوحة معنونة بمعالج دقيق 32 بت مع اتصال TCP/IP.</li><li>حلقة واحدة مدمجة، قابلة للتوسعة إلى تسع حلقات (حلقتان لكل بطاقة حلقات) ضمن الحاوية نفسها.</li><li>حتى 240 جهازاً لكل حلقة وأكثر من 2,000 جهاز لكل لوحة.</li><li>حتى 32 لوحة على شبكة VELOX المتسامحة مع الأعطال.</li><li>حتى 192 وظيفة منطقية بين الأجهزة واللوحات؛ 192 منطقة برمجية.</li><li>شاشة لمس TFT مقاس 4.3" (480 × 272) بعشر لغات، منها العربية والإنجليزية والتركية.</li><li>لوحة LED اختيارية لـ 56 منطقة؛ سجل أحداث يتسع حتى 850 حدثاً.</li><li>إمكانات المراقبة والربط الشبكي عبر VELOX Cloud.</li><li>يدمج برنامج VT-GUI 3D أكثر من 65 نظاماً من أنظمة السلامة والأمن، مثل CCTV والتحكم في الدخول وBMS وإنارة الطوارئ، على خرائط ثلاثية وثنائية الأبعاد.</li><li>يوفر VT-GUI إدارة جدار الفيديو، وعدداً غير محدود من العملاء، ودعماً احتياطياً كاملاً مع خوادم التعافي من الكوارث.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../../images/products/velox-touch/velox-touch-2-800.webp 800w, ../../../images/products/velox-touch/velox-touch-2-1200.webp 1200w, ../../../images/products/velox-touch/velox-touch-2-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-touch/velox-touch-2.jpg" alt="لوحة إنذار حريق VELOX TOUCH بشاشة لمس" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
             </div>
         </section>
 
@@ -4198,7 +4227,7 @@
         <section class="section" id="related" aria-labelledby="relatedTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>05</b><i class="dot"></i>ذات صلة</span><h2 class="section-title split" id="relatedTitle">منتجات تعمل معًا<br> <span class="text-red">بتناغم.</span></h2></div></div>
-                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-vita/velox-vita-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-vita/velox-vita-1.jpg" alt="لوحة إنذار الحريق باللمس VELOX VITA 6100، منظر جانبي" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>VELOX VITA 6100</h3><p>لوحة إنذار حريق بشاشة لمس وحلقة واحدة تعمل بـ 4G/IoT للمنازل والفلل، مع Bakhoor Mode ومراقبة عن بُعد عبر VELOX CLOUD.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-4000/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-4000/velox-4000-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-4000/velox-4000-1.jpg" alt="لوحة التحكم بإنذار الحريق VELOX 4000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>مجموعة VELOX 4000</h3><p>لوحات تناظرية قابلة للعنونة من 1 إلى 8 حلقات، قابلة للربط الشبكي حتى 200 لوحة، مع لوحات INT المتكاملة لإنذار الحريق/الإخلاء الصوتي وشاشة محاكاة لمسية ثلاثية الأبعاد.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-detectors/velox-detectors-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-detectors/velox-detectors-1.jpg" alt="الكاشف الذكي من سلسلة VELOX 60000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>كواشف VELOX الذكية</h3><p>كواشف دخان وحرارة قابلة للعنونة تعمل بتغذية من الحلقة مع عوازل مدمجة، إضافة إلى الكشف بالحزمة الضوئية وفي مجاري الهواء وبالشفط لحلقات VELOX.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-vita/velox-vita-1-800.webp 800w, ../../../images/products/velox-vita/velox-vita-1-1200.webp 1200w, ../../../images/products/velox-vita/velox-vita-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-vita/velox-vita-1.jpg" alt="لوحة إنذار الحريق باللمس VELOX VITA 6100، منظر جانبي" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>VELOX VITA 6100</h3><p>لوحة إنذار حريق بشاشة لمس وحلقة واحدة تعمل بـ 4G/IoT للمنازل والفلل، مع Bakhoor Mode ومراقبة عن بُعد عبر VELOX CLOUD.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-4000/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-4000/velox-4000-1-800.webp 800w, ../../../images/products/velox-4000/velox-4000-1-1200.webp 1200w, ../../../images/products/velox-4000/velox-4000-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-4000/velox-4000-1.jpg" alt="لوحة التحكم بإنذار الحريق VELOX 4000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>مجموعة VELOX 4000</h3><p>لوحات تناظرية قابلة للعنونة من 1 إلى 8 حلقات، قابلة للربط الشبكي حتى 200 لوحة، مع لوحات INT المتكاملة لإنذار الحريق/الإخلاء الصوتي وشاشة محاكاة لمسية ثلاثية الأبعاد.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../../images/products/velox-detectors/velox-detectors-1-800.webp 800w, ../../../images/products/velox-detectors/velox-detectors-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../../images/products/velox-detectors/velox-detectors-1.jpg" alt="الكاشف الذكي من سلسلة VELOX 60000" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">كشف الحريق من VELOX</span><h3>كواشف VELOX الذكية</h3><p>كواشف دخان وحرارة قابلة للعنونة تعمل بتغذية من الحلقة مع عوازل مدمجة، إضافة إلى الكشف بالحزمة الضوئية وفي مجاري الهواء وبالشفط لحلقات VELOX.</p><span class="link-arrow">اكتشف<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 

@@ -11,12 +11,16 @@
     <title>VELOX Fire Telephone System | ATEÏS Middle East</title>
     <meta name="description"
         content="Full-duplex firefighter telephone system (EVCS) with master handsets, 5-, 8- and 9-line exchanges and Type A/B outstations, up to 256 lines.">
+    <meta name="keywords"
+        content="fire telephone system, firefighter telephone, EVCS, emergency voice communication, VELOX, ATEÏS">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="ATEÏS Middle East FZCO">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/products/velox-fire-telephone/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/products/velox-fire-telephone/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/products/velox-fire-telephone/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VELOX Fire Telephone System — ATEÏS">
+    <meta property="og:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="en_AE">
     <meta property="og:locale:alternate" content="ar_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="Full-duplex firefighter telephone system (EVCS) with master handsets, 5-, 8- and 9-line exchanges and Type A/B outstations, up to 256 lines.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="VELOX Fire Telephone System — ATEÏS">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -56,17 +60,27 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebPage",
+          "@type": "ItemPage",
           "@id": "https://ateis.forgedots.website/products/velox-fire-telephone/#webpage",
           "url": "https://ateis.forgedots.website/products/velox-fire-telephone/",
           "name": "VELOX Fire Telephone System | ATEÏS Middle East",
+          "description": "Full-duplex firefighter telephone system (EVCS) with master handsets, 5-, 8- and 9-line exchanges and Type A/B outstations, up to 256 lines.",
           "isPartOf": {
             "@id": "https://ateis.forgedots.website/#website"
           },
           "about": {
             "@id": "https://ateis.forgedots.website/#org"
           },
-          "inLanguage": "en"
+          "inLanguage": "en",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://ateis.forgedots.website/images/products/velox-fire-telephone/velox-fire-telephone-1.jpg",
+            "width": 720,
+            "height": 555
+          },
+          "breadcrumb": {
+            "@id": "https://ateis.forgedots.website/products/velox-fire-telephone/#breadcrumb"
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {
@@ -4107,7 +4136,7 @@
                     <p class="section-lead reveal" style="--d:.3s">The VELOX fire telephone system gives firefighters fixed, secure, two-way voice communication in high-rise buildings and large sites where radio may not work. Master handsets, exchanges and Type A or Type B outstations scale from a compact 5-line system to 32 exchanges and 256 lines, with full line-fault monitoring and battery backup.</p>
                     <div class="btn-actions reveal" style="--d:.45s"><a class="btn btn-lg btn-primary" href="../../contact/"><span class="hover-roll-text" data-text="Request a quote"><span>Request a quote</span></span><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><button class="btn btn-lg btn-glass" type="button" data-ask="VELOX fire alarms"><span class="hover-roll-text" data-text="Ask our assistant"><span>Ask our assistant</span></span></button></div>
                 </div>
-                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-fire-telephone/velox-fire-telephone-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-fire-telephone/velox-fire-telephone-1.jpg" alt="VELOX fire telephone master handset" width="720" height="555" fetchpriority="high"></picture></figure></div>
+                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-fire-telephone/velox-fire-telephone-1-800.webp 800w, ../../images/products/velox-fire-telephone/velox-fire-telephone-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-fire-telephone/velox-fire-telephone-1.jpg" alt="VELOX fire telephone master handset" width="720" height="555" fetchpriority="high"></picture></figure></div>
             </div>
             <div class="container"><div class="readouts reveal"><div class="readout"><strong class="text-gold">256</strong><span>Lines (32 exchanges)</span></div><div class="readout"><strong class="text-gold">24 h + 30 min</strong><span>Battery backup and alarm</span></div><div class="readout"><strong class="text-gold">8</strong><span>Master handsets per system</span></div><div class="readout"><strong class="text-gold">19</strong><span>Lines with VCCM9 + VCCS10</span></div></div></div>
         </section>
@@ -4118,7 +4147,7 @@
         <section class="section" id="overview" aria-labelledby="overviewTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>Overview</span><h2 class="section-title split" id="overviewTitle">What it<br> <span class="text-red">does.</span></h2></div></div>
-                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>Fixed, secure, bi-directional, full-duplex voice communication for firefighters.</li><li>Up to 32 exchanges and 256 lines on the EVCS network, with full fault monitoring of each line.</li><li>Battery backup for up to 24 hours plus 30 minutes of alarm operation.</li><li>VCM master handset: 4 × 20 character display, 12-key quick dial, directory dial, dual network ports and a 16-character name per line.</li><li>Up to eight master handsets per system.</li><li>Type A outstations for evacuation and firefighting; hands-free Type B outstations where Type A is impractical; stainless steel options.</li><li>VCRHS roaming handset plugs into VCRJP telephone jacks on the EVCS network, or into addressable jacks on the fire detection loop.</li><li>VCCM9 houses a master handset, 9-line exchange, power supply and charger in one enclosure; a VCCS10 slave extends it to 19 lines over one 4-core fire-rated cable.</li><li>VCCM9 has an EN 54-4 power supply and charger, call, fault and change logs, and surface or semi-flush mounting.</li><li>VCX8 exchange: 8 lines, with outstation cable runs up to 500 m soft-skin or 300 m MICC per leg.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-fire-telephone/velox-fire-telephone-2-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-fire-telephone/velox-fire-telephone-2.jpg" alt="VELOX fire telephone outstation" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
+                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>Fixed, secure, bi-directional, full-duplex voice communication for firefighters.</li><li>Up to 32 exchanges and 256 lines on the EVCS network, with full fault monitoring of each line.</li><li>Battery backup for up to 24 hours plus 30 minutes of alarm operation.</li><li>VCM master handset: 4 × 20 character display, 12-key quick dial, directory dial, dual network ports and a 16-character name per line.</li><li>Up to eight master handsets per system.</li><li>Type A outstations for evacuation and firefighting; hands-free Type B outstations where Type A is impractical; stainless steel options.</li><li>VCRHS roaming handset plugs into VCRJP telephone jacks on the EVCS network, or into addressable jacks on the fire detection loop.</li><li>VCCM9 houses a master handset, 9-line exchange, power supply and charger in one enclosure; a VCCS10 slave extends it to 19 lines over one 4-core fire-rated cable.</li><li>VCCM9 has an EN 54-4 power supply and charger, call, fault and change logs, and surface or semi-flush mounting.</li><li>VCX8 exchange: 8 lines, with outstation cable runs up to 500 m soft-skin or 300 m MICC per leg.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-fire-telephone/velox-fire-telephone-2-800.webp 800w, ../../images/products/velox-fire-telephone/velox-fire-telephone-2-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-fire-telephone/velox-fire-telephone-2.jpg" alt="VELOX fire telephone outstation" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
             </div>
         </section>
 
@@ -4158,7 +4187,7 @@
         <section class="section" id="related" aria-labelledby="relatedTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>05</b><i class="dot"></i>Related</span><h2 class="section-title split" id="relatedTitle">Works well<br> <span class="text-red">together.</span></h2></div></div>
-                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-4000/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-4000/velox-4000-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-4000/velox-4000-1.jpg" alt="VELOX 4000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX 4000 Range</h3><p>Analogue addressable panels from 1 to 8 loops, networkable to 200 panels, with INT integrated fire alarm/voice evacuation panels and a 3D touch mimic.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-touch/velox-touch-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-touch/velox-touch-1.jpg" alt="VELOX TOUCH VT5000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX TOUCH VT5000</h3><p>Touch-screen addressable panel from 1 to 9 loops and over 2,000 devices, networkable to 32 panels, with VT-GUI 3D graphics software.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX VITA 6100</h3><p>Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-4000/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-4000/velox-4000-1-800.webp 800w, ../../images/products/velox-4000/velox-4000-1-1200.webp 1200w, ../../images/products/velox-4000/velox-4000-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-4000/velox-4000-1.jpg" alt="VELOX 4000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX 4000 Range</h3><p>Analogue addressable panels from 1 to 8 loops, networkable to 200 panels, with INT integrated fire alarm/voice evacuation panels and a 3D touch mimic.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-touch/velox-touch-1-800.webp 800w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-touch/velox-touch-1.jpg" alt="VELOX TOUCH VT5000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX TOUCH VT5000</h3><p>Touch-screen addressable panel from 1 to 9 loops and over 2,000 devices, networkable to 32 panels, with VT-GUI 3D graphics software.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-vita/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-800.webp 800w, ../../images/products/velox-vita/velox-vita-1-1200.webp 1200w, ../../images/products/velox-vita/velox-vita-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX VITA 6100</h3><p>Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 

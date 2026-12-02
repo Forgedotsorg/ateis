@@ -8,15 +8,19 @@
     <!-- ═══════════════════════════════════════════════════
        SEO
   ═══════════════════════════════════════════════════ -->
-    <title>VELOX VITA 6100 | ATEÏS Middle East</title>
+    <title>VELOX VITA 6100 | 4G/IoT fire alarm panel for villas | ATEÏS</title>
     <meta name="description"
         content="Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.">
+    <meta name="keywords"
+        content="VELOX VITA 6100, 4G fire alarm panel, IoT fire alarm, villa fire alarm, VELOX CLOUD, VELOX, ATEÏS">
     <meta name="google" content="notranslate">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, noai, noimageai">
     <meta name="author" content="ATEÏS Middle East FZCO">
     <meta name="geo.region" content="AE-DU">
     <meta name="geo.placename" content="Dubai">
     <meta name="theme-color" content="#040a18">
+    <meta name="application-name" content="ATEÏS ME">
+    <meta name="apple-mobile-web-app-title" content="ATEÏS ME">
     <link rel="canonical" href="https://ateis.forgedots.website/products/velox-vita/">
     <link rel="alternate" hreflang="en" href="https://ateis.forgedots.website/products/velox-vita/">
     <link rel="alternate" hreflang="ar" href="https://ateis.forgedots.website/ar/products/velox-vita/">
@@ -39,7 +43,7 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="VELOX VITA 6100 — ATEÏS">
+    <meta property="og:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
     <meta property="og:site_name" content="ATEÏS Middle East">
     <meta property="og:locale" content="en_AE">
     <meta property="og:locale:alternate" content="ar_AE">
@@ -48,7 +52,7 @@
     <meta name="twitter:description"
         content="Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.">
     <meta name="twitter:image" content="https://ateis.forgedots.website/images/og-image.jpg">
-    <meta name="twitter:image:alt" content="VELOX VITA 6100 — ATEÏS">
+    <meta name="twitter:image:alt" content="ATEÏS Middle East — Leading innovation in life-safety. PA/VA, voice alarm, EN 54-24 loudspeakers and VELOX fire detection.">
 
     <!-- Structured data: this page + its breadcrumb (the company graph lives on the Home page) -->
     <script type="application/ld+json">
@@ -56,17 +60,27 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebPage",
+          "@type": "ItemPage",
           "@id": "https://ateis.forgedots.website/products/velox-vita/#webpage",
           "url": "https://ateis.forgedots.website/products/velox-vita/",
-          "name": "VELOX VITA 6100 | ATEÏS Middle East",
+          "name": "VELOX VITA 6100 | 4G/IoT fire alarm panel for villas | ATEÏS",
+          "description": "Touch-screen, single-loop 4G/IoT fire alarm panel for homes and villas, with Bakhoor Mode and VELOX CLOUD remote monitoring.",
           "isPartOf": {
             "@id": "https://ateis.forgedots.website/#website"
           },
           "about": {
             "@id": "https://ateis.forgedots.website/#org"
           },
-          "inLanguage": "en"
+          "inLanguage": "en",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://ateis.forgedots.website/images/products/velox-vita/velox-vita-1.jpg",
+            "width": 720,
+            "height": 555
+          },
+          "breadcrumb": {
+            "@id": "https://ateis.forgedots.website/products/velox-vita/#breadcrumb"
+          }
         },
         {
           "@type": "BreadcrumbList",
@@ -908,8 +922,10 @@
 
         /* hidden until it comes into view, then each word rises out of its mask, one after another. A keyframe animation (not a
            transition), so it also plays when the words were created in the same frame (a title that is on screen at load). */
+        /* hidden with opacity, not visibility, so the title stays in the accessibility tree (screen readers and
+           heading navigation see every section title before it scrolls into view) */
         html.js .split:not(.in) {
-            visibility: hidden;
+            opacity: 0;
         }
 
         .split.in .w>span {
@@ -1823,6 +1839,18 @@
             background: none;
         }
 
+        /* Front-panel shots (a 19" rack face, about 5:1) are shown whole on the studio background, never cropped;
+           the frame keeps the 4:3 shape of the other product photos */
+        .media.is-product.is-panel {
+            aspect-ratio: 4 / 3;
+        }
+
+        .media.is-product.is-panel img {
+            object-fit: contain;
+            padding-inline: 7%;
+            filter: drop-shadow(0 12px 16px rgba(10, 20, 40, .28));
+        }
+
         /* ─── Grids & cards ─── */
         .grid-2,
         .grid-3,
@@ -2067,7 +2095,8 @@
             box-shadow: inset 0 0 0 1.5px var(--color-gold);
         }
 
-        .timeline time {
+        .timeline time,
+        .timeline .step-num {
             font-family: var(--font-mono);
             font-weight: 500;
             letter-spacing: .06em;
@@ -3990,7 +4019,7 @@
             }
 
             html.js .split:not(.in) {
-                visibility: visible;
+                opacity: 1;
             }
 
             @view-transition {
@@ -4107,7 +4136,7 @@
                     <p class="section-lead reveal" style="--d:.3s">VELOX VITA 6100 is an analogue addressable fire detection and alarm control panel built on 4G and IoT technology, with a fully redundant Ethernet connection. One loop carries 240 loop-powered devices, and the touch screen, Bakhoor Mode and VELOX CLOUD monitoring all fit inside a 30 × 30 cm enclosure.</p>
                     <div class="btn-actions reveal" style="--d:.45s"><a class="btn btn-lg btn-primary" href="../../contact/"><span class="hover-roll-text" data-text="Request a quote"><span>Request a quote</span></span><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a><button class="btn btn-lg btn-glass" type="button" data-ask="VELOX fire alarms"><span class="hover-roll-text" data-text="Ask our assistant"><span>Ask our assistant</span></span></button></div>
                 </div>
-                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" fetchpriority="high"></picture></figure></div>
+                <div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-1-800.webp 800w, ../../images/products/velox-vita/velox-vita-1-1200.webp 1200w, ../../images/products/velox-vita/velox-vita-1-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-1.jpg" alt="VELOX VITA 6100 touch fire alarm panel, side view" width="720" height="555" fetchpriority="high"></picture></figure></div>
             </div>
             <div class="container"><div class="readouts reveal"><div class="readout"><strong class="text-gold">240</strong><span>Loop-powered devices</span></div><div class="readout"><strong class="text-gold">4G + Ethernet</strong><span>Redundant connectivity</span></div><div class="readout"><strong class="text-gold">30 × 30 cm</strong><span>Enclosure</span></div><div class="readout"><strong class="text-gold">192</strong><span>Software zones</span></div></div></div>
         </section>
@@ -4118,7 +4147,7 @@
         <section class="section" id="overview" aria-labelledby="overviewTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>01</b><i class="dot"></i>Overview</span><h2 class="section-title split" id="overviewTitle">What it<br> <span class="text-red">does.</span></h2></div></div>
-                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>32-bit microprocessor panel with one analogue loop of up to 240 loop-powered devices.</li><li>4G connectivity with a fully redundant Ethernet connection, designed for IoT and smart-city applications.</li><li>Bakhoor Mode: the homeowner applies a timed filter that ignores smoke from chosen detectors while incense, charcoal, cooking or smoking is present.</li><li>In Bakhoor Mode, multi-sensor detectors still detect heat, and detectors return to normal automatically when the time expires.</li><li>Remote monitoring and control over VELOX CLOUD, with direct reporting to Civil Defence and the maintenance provider.</li><li>4.3&quot; colour TFT touch screen (480 × 272) with 10 languages.</li><li>192 software zones and an event log of up to 850 events.</li><li>Open or closed loop wiring; programming manually or by PC; multilevel password access.</li><li>Semi-flush or full-flush enclosure in black, white or grey, with coloured LED panel lighting.</li><li>RS232 serial output for PC connection.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-2-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-2.jpg" alt="VELOX VITA 6100 fire alarm panel on a wall" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
+                <div class="split-block is-top"><div><ul class="feature-list reveal"><li>32-bit microprocessor panel with one analogue loop of up to 240 loop-powered devices.</li><li>4G connectivity with a fully redundant Ethernet connection, designed for IoT and smart-city applications.</li><li>Bakhoor Mode: the homeowner applies a timed filter that ignores smoke from chosen detectors while incense, charcoal, cooking or smoking is present.</li><li>In Bakhoor Mode, multi-sensor detectors still detect heat, and detectors return to normal automatically when the time expires.</li><li>Remote monitoring and control over VELOX CLOUD, with direct reporting to Civil Defence and the maintenance provider.</li><li>4.3&quot; colour TFT touch screen (480 × 272) with 10 languages.</li><li>192 software zones and an event log of up to 850 events.</li><li>Open or closed loop wiring; programming manually or by PC; multilevel password access.</li><li>Semi-flush or full-flush enclosure in black, white or grey, with coloured LED panel lighting.</li><li>RS232 serial output for PC connection.</li></ul></div><figure class="media is-product reveal"><picture><source type="image/webp" srcset="../../images/products/velox-vita/velox-vita-2-800.webp 800w, ../../images/products/velox-vita/velox-vita-2-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-vita/velox-vita-2.jpg" alt="VELOX VITA 6100 fire alarm panel on a wall" width="720" height="555" loading="lazy" decoding="async"></picture></figure></div>
             </div>
         </section>
 
@@ -4158,7 +4187,7 @@
         <section class="section" id="related" aria-labelledby="relatedTitle">
             <div class="container">
                 <div class="section-head"><div><span class="label reveal"><b>05</b><i class="dot"></i>Related</span><h2 class="section-title split" id="relatedTitle">Works well<br> <span class="text-red">together.</span></h2></div></div>
-                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-touch/velox-touch-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-touch/velox-touch-1.jpg" alt="VELOX TOUCH VT5000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX TOUCH VT5000</h3><p>Touch-screen addressable panel from 1 to 9 loops and over 2,000 devices, networkable to 32 panels, with VT-GUI 3D graphics software.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-detectors/velox-detectors-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-detectors/velox-detectors-1.jpg" alt="VELOX 60000 series smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Smart Detectors</h3><p>Loop-powered addressable smoke and heat detectors with built-in isolators, plus beam, duct and aspirating detection for VELOX loops.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-sounders/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-1-720.webp 720w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-1.jpg" alt="VELOX 403xx sounder and flasher" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Sounders, Flashers &amp; Call Points</h3><p>Addressable sounders, flashers, beacons, sounder bases, manual call points and remote indicators; 403xx models draw only 2–3 mA with VERS.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
+                <div class="grid-3" data-stagger><a class="panel card is-red tilt reveal" href="../../products/velox-touch/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-touch/velox-touch-1-800.webp 800w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-touch/velox-touch-1.jpg" alt="VELOX TOUCH VT5000 fire alarm control panel" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX TOUCH VT5000</h3><p>Touch-screen addressable panel from 1 to 9 loops and over 2,000 devices, networkable to 32 panels, with VT-GUI 3D graphics software.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-detectors/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-detectors/velox-detectors-1-800.webp 800w, ../../images/products/velox-detectors/velox-detectors-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-detectors/velox-detectors-1.jpg" alt="VELOX 60000 series smart detector" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Smart Detectors</h3><p>Loop-powered addressable smoke and heat detectors with built-in isolators, plus beam, duct and aspirating detection for VELOX loops.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a><a class="panel card is-red tilt reveal" href="../../products/velox-sounders/"><figure class="media is-product"><picture><source type="image/webp" srcset="../../images/products/velox-sounders/velox-sounders-1-800.webp 800w, ../../images/products/velox-sounders/velox-sounders-1-1200.webp 1200w" sizes="(max-width: 1023px) 100vw, 50vw"><img src="../../images/products/velox-sounders/velox-sounders-1.jpg" alt="VELOX 403xx sounder and flasher" width="720" height="555" loading="lazy" decoding="async"></picture></figure><span class="card-num">VELOX fire detection</span><h3>VELOX Sounders, Flashers &amp; Call Points</h3><p>Addressable sounders, flashers, beacons, sounder bases, manual call points and remote indicators; 403xx models draw only 2–3 mA with VERS.</p><span class="link-arrow">Explore<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a></div>
             </div>
         </section>
 

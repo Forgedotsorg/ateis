@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- ═══════════════════════════════════════════════════
+       404: served by the host for any missing URL, at any depth, so every path here is root-absolute ("/…").
+       Self-contained on purpose (no shared blocks: their relative paths would break below the root).
+       Not indexed and not in the sitemap.
+  ═══════════════════════════════════════════════════ -->
+    <title>Page not found | ATEÏS Middle East</title>
+    <meta name="description" content="This page does not exist. Find ATEÏS PA/VA, voice alarm, loudspeakers and VELOX fire detection from the home page.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="google" content="notranslate">
+    <meta name="theme-color" content="#040a18">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png">
+    <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <style>
+        @font-face {
+            font-family: 'Satoshi';
+            src: url('https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2') format('woff2');
+            font-weight: 300 900;
+            font-display: swap;
+        }
+
+        :root {
+            --color-bg: #040a18;
+            --color-text: #eef2fb;
+            --color-muted: #8e9bb8;
+            --color-gold: #feb944;
+            --color-on-white: #0a1b3a;
+            --color-line: rgba(255, 255, 255, .08);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            background:
+                radial-gradient(50% 40% at 15% 10%, rgba(5, 55, 122, .7), transparent 70%),
+                radial-gradient(40% 35% at 85% 90%, rgba(254, 185, 68, .08), transparent 70%),
+                var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 40px 24px;
+        }
+
+        main {
+            max-width: 620px;
+            text-align: center;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: inherit;
+            text-decoration: none;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .brand img {
+            width: 40px;
+            height: auto;
+        }
+
+        .code {
+            margin: 48px 0 0;
+            font-family: ui-monospace, 'JetBrains Mono', monospace;
+            font-size: .78rem;
+            letter-spacing: .3em;
+            color: var(--color-gold);
+        }
+
+        h1 {
+            margin: 14px 0 0;
+            font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.6rem);
+            font-weight: 500;
+            letter-spacing: -.02em;
+            line-height: 1.08;
+        }
+
+        p {
+            margin: 18px auto 0;
+            max-width: 46ch;
+            color: var(--color-muted);
+            font-size: 1.0625rem;
+            line-height: 1.6;
+        }
+
+        p[lang="ar"] {
+            font-family: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
+            margin-top: 10px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: .9rem 1.8rem;
+            border-radius: 999px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--color-text);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #ffffff, #e8edf6);
+            color: var(--color-on-white);
+            box-shadow: 0 10px 30px -12px rgba(255, 255, 255, .45);
+        }
+
+        .btn:focus-visible,
+        .links a:focus-visible,
+        .brand:focus-visible {
+            outline: 2px solid var(--color-gold);
+            outline-offset: 3px;
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 22px;
+            margin: 40px 0 0;
+            padding: 22px 0 0;
+            border-top: 1px solid var(--color-line);
+            list-style: none;
+        }
+
+        .links a {
+            color: var(--color-muted);
+            text-decoration: none;
+            font-size: .95rem;
+        }
+
+        .links a:hover {
+            color: var(--color-text);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <a class="brand" href="/"><img src="/images/logo-160.webp" alt="" width="40" height="27">ATEÏS Middle East</a>
+        <p class="code">ERROR 404</p>
+        <h1>This page is not on the network.</h1>
+        <p>The link may be old or mistyped. Everything else is still here: our systems, products and projects.</p>
+        <p lang="ar" dir="rtl">الصفحة غير موجودة. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح أنظمتنا ومنتجاتنا.</p>
+        <div class="actions">
+            <a class="btn btn-primary" href="/">Back to home</a>
+            <a class="btn" href="/ar/" lang="ar">الصفحة الرئيسية</a>
+        </div>
+        <ul class="links" aria-label="Main sections">
+            <li><a href="/solutions/">Solutions</a></li>
+            <li><a href="/products/">Products</a></li>
+            <li><a href="/velox/">VELOX</a></li>
+            <li><a href="/projects/">Projects</a></li>
+            <li><a href="/downloads/">Downloads</a></li>
+            <li><a href="/contact/">Contact</a></li>
+        </ul>
+    </main>
+</body>
+
+</html>
