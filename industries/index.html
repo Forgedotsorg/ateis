@@ -4363,7 +4363,7 @@
         </div>
         <div class="at-body" id="atBody" aria-live="polite"></div>
         <div class="at-foot">
-            <input class="at-in" id="atIn" type="text" placeholder="Ask about PA/VA, VELOX fire alarms, loudspeakers…" aria-label="Type your question" autocomplete="off" enterkeyhint="send">
+            <input class="at-in" id="atIn" type="text" placeholder="Ask about PA/VA, VELOX fire alarms, loudspeakers…" aria-label="Type your question" autocomplete="off" enterkeyhint="send" maxlength="500">
             <button class="at-mic" id="atMic" type="button" hidden aria-label="Speak your question" aria-pressed="false" title="Speak your question"><svg class="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3" /></svg><svg class="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5" /></svg></button>
             <button class="at-send" id="atSend" type="button" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
         </div>
@@ -4744,11 +4744,18 @@
           // The site key is public by design: it only tells forgeweb which website is asking.
           // Empty URL or key = built-in answers only.
           var AT_AGENT_URL = "https://forge-web-backend.redsea-4bf9caea.eastus.azurecontainerapps.io/public/chat/stream";
-          var AT_SITE_KEY = ""; // set when ATEÏS is created in forgeweb (Company → Chatbot tab)
+          var AT_SITE_KEY = "pk_GX8II-Otck4TB8UxyEv6sZWm"; // ATEÏS in forgeweb (Company → Chatbot tab)
           // Give up after this long without hearing anything from forgeweb (it sends a keep-alive every 15s
           // while the visitor waits in its queue, so a long answer that is still arriving is never cut off)
           var AT_IDLE_MS = 120000;
-          var AT_SESSION = "web-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+          // One conversation per browser tab (as forgeweb's own widget): the id survives page changes, so the
+          // assistant keeps the context of earlier questions while the visitor moves through the site
+          var AT_SESSION = (function () {
+            var id = "web-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            try { var saved = sessionStorage.getItem('aeChatSession'); if (saved) return saved; sessionStorage.setItem('aeChatSession', id); } catch (e) { }
+            return id;
+          })();
+          var AT_MAX = 500; // forgeweb accepts up to 500 characters per message
 
           /* ===================== CHATBOT KB ===================== */
           function atFmt(s) {
@@ -5038,7 +5045,7 @@
             }
 
             arm();
-            fetch(AT_AGENT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteKey: AT_SITE_KEY, sessionId: AT_SESSION, message: q }), signal: ctrl.signal })
+            fetch(AT_AGENT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteKey: AT_SITE_KEY, sessionId: AT_SESSION, message: q.slice(0, AT_MAX) }), signal: ctrl.signal })
               .then(function (r) {
                 // Errors before the answer starts (limits, not allowed…) come back as JSON
                 if (!r.ok || (r.headers.get('Content-Type') || '').indexOf('text/event-stream') === -1) {
