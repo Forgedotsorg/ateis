@@ -177,12 +177,8 @@
             --gap-cards: 14px;           /* between cards in every grid and card row */
             --gap-list: 10px;            /* between stacked rows (FAQ, documents, certifications) */
             --fs-chip: .8125rem;         /* chips and pills */
-            --color-chat: #fdc532;       /* the chat's yellow: the launcher, the chat header, the send button */
-            /* the console blue of the navbar and the chat header: a deep navy-blue (closer to the page, still clearly blue), lighter on the logo's side,
-               with a soft warm light behind the logo (both mirror on Arabic pages) */
-            --gradient-console: linear-gradient(135deg, #073266 0%, #052552 55%, #041a3f 100%);
-            --gradient-console-rtl: linear-gradient(225deg, #073266 0%, #052552 55%, #041a3f 100%);
-            --glow-console: rgba(253, 197, 50, .1);
+            --color-chat: #fdc532;       /* the chat's yellow: the launcher key, the send button */
+            --color-chat-head: #f0a72c;  /* the chat header's deep end: it runs from --color-chat (the send button's yellow) to this gold; white text with a soft warm shadow */
 
             /* Gradients */
             --gradient-gold: linear-gradient(100deg, #feb944 0%, #fcc72f 50%, #feb944 100%);
@@ -982,7 +978,7 @@
             transform: translateY(-140%);
         }
 
-        /* The bar: a full-width console faceplate along the top edge. The console blue (the chat header's, opaque),
+        /* The bar: a full-width console faceplate along the top edge. Deep navy glass (content never reads through),
            a faint brushed grain, a brushed champagne line along the bottom with a slow light sweep, and the
            signal-level line on it (reading progress). The contents keep the page's width. */
         .header-bar {
@@ -998,8 +994,7 @@
             padding-inline: max(18px, calc((100% - 1290px) / 2 + 18px)) max(10px, calc((100% - 1290px) / 2 + 10px));
             background:
                 repeating-linear-gradient(90deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 3px),
-                radial-gradient(460px 180% at 0% 0%, var(--glow-console), transparent 60%),
-                var(--gradient-console);
+                linear-gradient(180deg, rgba(14, 27, 58, .9), rgba(6, 14, 34, .92));
             -webkit-backdrop-filter: blur(24px) saturate(1.6);
             backdrop-filter: blur(24px) saturate(1.6);
             box-shadow: 0 18px 40px -26px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
@@ -2927,15 +2922,22 @@
             border-radius: 50%;
             border: 1px solid #22c55e;
             animation: pulseRing 2s var(--ease-out) infinite;
+            will-change: transform, opacity;
         }
 
+        /* the live dot on the logo (chat header, phone launcher): the launcher's plain dot and soft pulse,
+           no white border (the ring crossing a border flickered) */
         .at-ava .dot-live {
             position: absolute;
-            inset-inline-end: -1px;
-            bottom: -1px;
-            width: 12px;
-            height: 12px;
-            border: 2px solid #fff;
+            inset-inline-end: 0;
+            bottom: 1px;
+            width: 9px;
+            height: 9px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+        }
+
+        .at-ava .dot-live::after {
+            inset: -2px;
         }
 
         @keyframes pulseRing {
@@ -2985,20 +2987,23 @@
             width: 52px;
             height: 52px;
             border-radius: 50%;
-            background: var(--color-chat);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -3px 0 rgba(120, 80, 0, .2), 0 4px 12px -4px rgba(0, 0, 0, .5);
             flex: none;
         }
 
+        /* the logo as in the chat header: a white circle with a faint light ring */
         .at-fab-ava {
-            width: 40px;
-            height: 40px;
-            box-shadow: 0 1px 4px rgba(120, 80, 0, .35);
+            width: 46px;
+            height: 46px;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 4px 12px -4px rgba(0, 0, 0, .5);
         }
 
         .at-fab-ava img {
-            width: 27px;
-            height: 27px;
+            width: 31px;
+            height: 31px;
+        }
+
+        .at-fab-ava .dot-live {
+            display: none;
         }
 
         .at-fab-txt {
@@ -3187,13 +3192,12 @@
         .at-chat {
             position: fixed;
             inset-inline-end: 22px;
-            /* the same 22px gap above and below, open or expanded (expanding only widens it) */
-            top: calc(22px + env(safe-area-inset-top));
             bottom: calc(22px + env(safe-area-inset-bottom));
             z-index: calc(var(--z-chat) + 1);
             display: none;
             flex-direction: column;
             width: 440px;
+            height: min(680px, calc(100dvh - 44px));
             border-radius: var(--radius-xl);
             /* a raised panel: a lighter slate navy than the page, a fine light edge and a deep shadow, so it reads above the page */
             background: linear-gradient(180deg, #142142, #0f1932 55%, #0c152b);
@@ -3204,7 +3208,7 @@
                 0 60px 140px -30px rgba(0, 0, 0, .9);
             overflow: hidden;
             transform-origin: 100% 100%;
-            transition: width .45s var(--ease-out);
+            transition: width .45s var(--ease-out), height .45s var(--ease-out);
         }
 
         .at-chat.open {
@@ -3212,10 +3216,11 @@
             animation: atChatIn .55s var(--ease-out);
         }
 
-        /* Expanded (desktop only): wider, the same gaps */
+        /* Expanded (desktop only): wider and full height, the same 22px gap above and below */
         @media (min-width: 1024px) {
             .at-chat.is-expanded {
                 width: min(780px, calc(100vw - 44px));
+                height: calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
             }
         }
 
@@ -3224,6 +3229,7 @@
             .at-chat {
                 inset: calc(22px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
                 width: auto;
+                height: auto;
             }
 
             .at-head .at-expand {
@@ -3260,12 +3266,12 @@
             gap: 12px;
             padding-block: 18px 16px;
             padding-inline: 18px 14px;
-            /* the console blue (as the navbar), a warm light from the logo's corner; the logo in the yellow talk-key ring */
-            background:
-                radial-gradient(70% 160% at 0% 0%, var(--glow-console), transparent 60%),
-                var(--gradient-console);
-            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .08), 0 12px 24px -14px rgba(0, 0, 0, .7);
-            color: var(--color-text);
+            /* as first-emirates' header, in ATEÏS yellow: a diagonal gradient from the send button's yellow to a
+               deeper gold (no texture), white text, light white pills for the AI tag and the buttons */
+            background: linear-gradient(135deg, var(--color-chat), var(--color-chat-head));
+            box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .7);
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(110, 60, 0, .45);
             overflow: hidden;
             z-index: 1;
         }
@@ -3278,8 +3284,7 @@
         .at-head .at-ava {
             width: 40px;
             height: 40px;
-            margin-inline: 4px 2px;
-            box-shadow: 0 0 0 4px var(--color-chat), 0 6px 16px -4px rgba(0, 0, 0, .7);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 4px 12px -4px rgba(60, 40, 0, .45);
         }
 
         .at-title {
@@ -3292,10 +3297,10 @@
             align-items: center;
             gap: 8px;
             font-family: var(--font-display);
-            font-size: 1.05rem;
+            font-size: 1.1rem;
             font-weight: 600;
             letter-spacing: -.01em;
-            color: var(--color-text);
+            color: #fff;
         }
 
         .at-title small {
@@ -3304,10 +3309,11 @@
             gap: 6px;
             font-family: var(--font-body);
             font-size: .74rem;
-            margin-top: 3px;
+            margin-top: 2px;
             letter-spacing: normal;
             text-transform: none;
-            color: rgba(238, 242, 251, .78);
+            color: #fff;
+            text-shadow: 0 1px 2px rgba(110, 60, 0, .6);
         }
 
         .at-title small em {
@@ -3317,9 +3323,8 @@
             letter-spacing: .1em;
             padding: 1px 6px;
             border-radius: var(--radius-full);
-            background: rgba(253, 197, 50, .14);
-            box-shadow: inset 0 0 0 1px rgba(253, 197, 50, .32);
-            color: var(--color-chat);
+            background: rgba(255, 255, 255, .18);
+            color: #fff;
         }
 
         .at-name {
@@ -3335,17 +3340,14 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, .06);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
-            color: var(--color-text);
+            background: rgba(255, 255, 255, .12);
+            color: #fff;
             flex: none;
             transition: color var(--dur-fast), box-shadow var(--dur-fast), transform .4s var(--ease-out);
         }
 
         .at-x:hover {
-            color: var(--color-chat);
-            box-shadow: inset 0 0 0 1px rgba(253, 197, 50, .4);
-            background: rgba(253, 197, 50, .1);
+            background: rgba(255, 255, 255, .24);
         }
 
         #atClose:hover {
@@ -3670,6 +3672,7 @@
             .at-chat {
                 inset: 0;
                 width: auto;
+                height: auto;
                 border-radius: 0;
                 box-shadow: none;
             }
@@ -3678,7 +3681,7 @@
                 padding-top: calc(16px + env(safe-area-inset-top));
             }
 
-            /* phones: only the round yellow talk key with the logo */
+            /* phones: only the round logo */
             .at-fab {
                 inset-inline-end: 16px;
                 bottom: calc(16px + env(safe-area-inset-bottom));
@@ -3696,17 +3699,25 @@
             .at-fab-key {
                 width: 60px;
                 height: 60px;
-                box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), inset 0 -3px 0 rgba(120, 80, 0, .2), 0 12px 28px -10px rgba(0, 0, 0, .85), 0 3px 8px rgba(0, 0, 0, .4);
             }
 
             .at-fab-ava {
-                width: 46px;
-                height: 46px;
+                width: 54px;
+                height: 54px;
+                box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 12px 28px -10px rgba(0, 0, 0, .85), 0 3px 8px rgba(0, 0, 0, .4);
             }
 
             .at-fab-ava img {
-                width: 31px;
-                height: 31px;
+                width: 36px;
+                height: 36px;
+            }
+
+            .at-fab-ava .dot-live {
+                display: block;
+                inset-inline-end: 2px;
+                bottom: 3px;
+                width: 11px;
+                height: 11px;
             }
 
             .at-fab-txt {
@@ -3938,18 +3949,9 @@
             transform-origin: 0 100%;
         }
 
-        /* the console blue mirrors: lighter and warm on the logo's side (the right) */
-        [dir="rtl"] .header-bar {
-            background:
-                repeating-linear-gradient(90deg, rgba(255, 255, 255, .012) 0 1px, transparent 1px 3px),
-                radial-gradient(460px 180% at 100% 0%, var(--glow-console), transparent 60%),
-                var(--gradient-console-rtl);
-        }
-
+        /* the chat header's light starts on the reading side */
         [dir="rtl"] .at-head {
-            background:
-                radial-gradient(70% 160% at 100% 0%, var(--glow-console), transparent 60%),
-                var(--gradient-console-rtl);
+            background: linear-gradient(225deg, var(--color-chat), var(--color-chat-head));
         }
         /* ══ /SHARED:css-rtl ══ */
 
@@ -4290,7 +4292,7 @@
 
     <button class="at-fab" id="atFab" type="button" aria-label="اسألنا: تحدّث مع مساعد ATEÏS" aria-controls="atChat" aria-expanded="false">
         <span class="at-fab-key">
-            <span class="at-ava at-fab-ava"><img src="../../images/logo-160.webp" alt="" width="27" height="27"></span>
+            <span class="at-ava at-fab-ava"><img src="../../images/logo-160.webp" alt="" width="31" height="31"><span class="dot-live"></span></span>
             <span class="at-unread" aria-hidden="true">1</span>
         </span>
         <span class="at-fab-txt">
