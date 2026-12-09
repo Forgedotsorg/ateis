@@ -14,6 +14,10 @@ AddType image/webp .webp
 <FilesMatch "(^\.|\.(md|json|mjs|py|sh|zip|log|bak|ya?ml|ini|env|lock)$)">
     Require all denied
 </FilesMatch>
+# Anything inside a hidden folder (.git/…), except .well-known (AutoSSL proves the domain there)
+<If "%{REQUEST_URI} =~ m#/\.(?!well-known/)#">
+    Require all denied
+</If>
 
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
