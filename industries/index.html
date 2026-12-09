@@ -280,7 +280,7 @@
             --font-body: 'Satoshi', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
             --font-display: var(--font-body);
             --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-            --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, 'SF Mono', Menlo, monospace;
+            --font-mono: 'JetBrains Mono', 'Ateis Arabic', ui-monospace, 'SF Mono', Menlo, monospace;
 
             /* Type scale: first-emirates' scale, same names and values (px at 1440 / 390 wide) */
             --fs-xs: .75rem;                                    /* 12: captions, crumbs, table heads */
@@ -1345,7 +1345,7 @@
         .lang-opt[lang="ar"],
         html[lang="ar"] .lang-switch .lang-label {
             letter-spacing: 0;
-            font-family: 'IBM Plex Sans Arabic', var(--font-body);
+            font-family: 'Ateis Arabic', var(--font-body);
         }
 
         /* the quote button: the gold primary button with a soft glow; it presses in */
@@ -6187,9 +6187,13 @@
            the Arabic font, letter-spacing, motion directions and arrow icons.
         ═══════════════════════════════════════════════════ */
         /* ══ SHARED:css-rtl ══ */
+        /* The system Arabic fonts are named before system-ui. Without them, Chrome searches the system for a font that
+           can draw each Arabic letter until 'Ateis Arabic' (i18n/ar-fonts.html) arrives: the first layout of an Arabic
+           page took five times longer than in English. system-ui itself takes that slow path, so it comes after them. */
         html[lang="ar"] {
-            --font-display: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
-            --font-body: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
+            --font-arabic-system: 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma;
+            --font-display: 'Ateis Arabic', 'Satoshi', var(--font-arabic-system), system-ui, sans-serif;
+            --font-body: 'Ateis Arabic', 'Satoshi', var(--font-arabic-system), system-ui, sans-serif;
         }
 
         /* Negative tracking breaks the joins between Arabic letters */

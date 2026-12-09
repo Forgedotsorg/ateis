@@ -47,6 +47,43 @@
             unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
         }
 
+        /* Arabic: the site's self-hosted 'Ateis Arabic' (i18n/ar-fonts.html), root paths as everything on this page */
+        @font-face {
+            font-family: 'Ateis Arabic';
+            font-style: normal;
+            font-weight: 400;
+            font-display: swap;
+            src: url(/fonts/ateis-arabic-400.woff2) format('woff2');
+            unicode-range: U+0600-0670, U+200C-200F;
+        }
+
+        @font-face {
+            font-family: 'Ateis Arabic';
+            font-style: normal;
+            font-weight: 500;
+            font-display: swap;
+            src: url(/fonts/ateis-arabic-500.woff2) format('woff2');
+            unicode-range: U+0600-0670, U+200C-200F;
+        }
+
+        @font-face {
+            font-family: 'Ateis Arabic';
+            font-style: normal;
+            font-weight: 600;
+            font-display: swap;
+            src: url(/fonts/ateis-arabic-600.woff2) format('woff2');
+            unicode-range: U+0600-0670, U+200C-200F;
+        }
+
+        @font-face {
+            font-family: 'Ateis Arabic';
+            font-style: normal;
+            font-weight: 700;
+            font-display: swap;
+            src: url(/fonts/ateis-arabic-700.woff2) format('woff2');
+            unicode-range: U+0600-0670, U+200C-200F;
+        }
+
         /* ─── Tokens (copied from index.html :root) ─── */
         :root {
             --color-bg: #040a18;
@@ -62,8 +99,8 @@
             --gradient-white: linear-gradient(180deg, #ffffff, #e8edf6);
             --font-body: 'Satoshi', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
             --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-            --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, 'SF Mono', Menlo, monospace;
-            --font-arabic: 'IBM Plex Sans Arabic', 'Geeza Pro', 'Segoe UI', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Ateis Arabic', ui-monospace, 'SF Mono', Menlo, monospace;
+            --font-arabic: 'Ateis Arabic', 'Satoshi', 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, system-ui, sans-serif;
             --fs-xs: .75rem;
             --fs-sm: .875rem;
             --fs-base: 1rem;

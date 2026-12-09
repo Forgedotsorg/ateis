@@ -9,6 +9,7 @@ ErrorDocument 403 /404.html
 
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
+AddType font/woff2 .woff2
 
 # Hidden files (.git, .DS_Store, this file) and anything that is not a website file
 <FilesMatch "(^\.|\.(md|json|mjs|py|sh|zip|log|bak|ya?ml|ini|env|lock)$)">
@@ -22,7 +23,7 @@ AddType image/webp .webp
 <IfModule mod_headers.c>
     Header always set X-Content-Type-Options "nosniff"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
-    <FilesMatch "\.(jpg|jpeg|png|webp|svg|pdf|ico|webmanifest)$">
+    <FilesMatch "\.(jpg|jpeg|png|webp|svg|pdf|ico|webmanifest|woff2)$">
         Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
     </FilesMatch>
 </IfModule>

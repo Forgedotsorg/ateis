@@ -10,7 +10,7 @@
       ]
     },
     {
-      "source": "/(images|uploads)/(.*)",
+      "source": "/(images|uploads|fonts)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

@@ -2,6 +2,8 @@
 !images/
 # Documents hosted on the site (brochures, catalogues, datasheets, guides), linked from the product pages
 !uploads/
+# The self-hosted Arabic web font (i18n/ar-fonts.html)
+!fonts/
 !index.html
 !404.html
 !ar/

@@ -241,7 +241,8 @@ function arabicPage(p, src) {
   swap('<a class="lang-opt" href="' + (d ? up(d) : './') + 'ar/' + p + '" hreflang="ar" lang="ar" data-no-i18n>',
     '<a class="lang-opt" href="./" hreflang="ar" lang="ar" aria-current="page" data-no-i18n>');
   // Arabic font (inlined @font-face, see i18n/ar-fonts.html)
-  html = html.replace('</head>', fs.readFileSync(FONTS_FILE, 'utf8').trim() + '\n</head>');
+  // ({{ROOT}} = this Arabic page's path to the site root, where fonts/ is: one more "../" than the English page)
+  html = html.replace('</head>', fs.readFileSync(FONTS_FILE, 'utf8').trim().split('{{ROOT}}').join(up(d + 1)) + '\n</head>');
 
   // JSON-LD: same company graph; WebPage, breadcrumb names and FAQPage in Arabic (FAQ text from the visible FAQ)
   const ld = JSON.parse(src.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
