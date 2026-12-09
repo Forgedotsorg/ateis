@@ -7,7 +7,8 @@
     <!-- ═══════════════════════════════════════════════════
        404: served by the host for any missing URL, at any depth, so every path here is root-absolute ("/…").
        Self-contained on purpose (no shared blocks: their relative paths would break below the root).
-       Not indexed and not in the sitemap.
+       Its tokens, fonts, aurora, grid, buttons and "Where to next" list copy the site's own (index.html), so it
+       looks like an inner page's index header. Not indexed and not in the sitemap.
   ═══════════════════════════════════════════════════ -->
     <title>Page not found | ATEÏS Middle East</title>
     <meta name="description" content="This page does not exist. Find ATEÏS PA/VA, voice alarm, loudspeakers and VELOX fire detection from the home page.">
@@ -17,7 +18,10 @@
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="/images/icons/favicon-48.png">
     <link rel="apple-touch-icon" href="/images/icons/apple-touch-icon.png">
+    <link rel="preload" href="https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+        /* ─── Fonts (the site's own: Satoshi, Instrument Serif italic, JetBrains Mono; Arabic falls back to the system) ─── */
         @font-face {
             font-family: 'Satoshi';
             src: url('https://cdn.fontshare.com/wf/NWBQYJIM7GCZ5XWD7D26ARB3VDY55ZRT/K63EV2KZIGKLE7RANQ2U42S6SVHU5RJ7/X6XYTKIVDUW7GZTZPZNN4EUM5KH54KHF.woff2') format('woff2');
@@ -25,13 +29,60 @@
             font-display: swap;
         }
 
+        @font-face {
+            font-family: 'Instrument Serif';
+            font-style: italic;
+            font-weight: 400;
+            font-display: swap;
+            src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7Motmp5g.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        @font-face {
+            font-family: 'JetBrains Mono';
+            font-style: normal;
+            font-weight: 400 600;
+            font-display: swap;
+            src: url(https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2) format('woff2');
+            unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+        }
+
+        /* ─── Tokens (copied from index.html :root) ─── */
         :root {
             --color-bg: #040a18;
+            --color-bg-2: #071330;
+            --color-gold: #feb944;
             --color-text: #eef2fb;
             --color-muted: #8e9bb8;
-            --color-gold: #feb944;
-            --color-on-white: #0a1b3a;
+            --color-dim: #7986a5;
             --color-line: rgba(255, 255, 255, .08);
+            --color-line-2: rgba(255, 255, 255, .14);
+            --color-on-white: #0a1b3a;
+            --gradient-gold: linear-gradient(100deg, #feb944 0%, #fcc72f 50%, #feb944 100%);
+            --gradient-white: linear-gradient(180deg, #ffffff, #e8edf6);
+            --font-body: 'Satoshi', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+            --font-mono: 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, 'SF Mono', Menlo, monospace;
+            --font-arabic: 'IBM Plex Sans Arabic', 'Geeza Pro', 'Segoe UI', system-ui, sans-serif;
+            --fs-xs: .75rem;
+            --fs-sm: .875rem;
+            --fs-base: 1rem;
+            --fs-label: .72rem;
+            --fs-card-title: clamp(1.1rem, 1rem + .5vw, 1.3rem);
+            --fs-hero-lead: clamp(1.0625rem, .98rem + .35vw, 1.1875rem);
+            --fs-3xl: clamp(2.25rem, 1.5rem + 3vw, 4rem);
+            --fs-4xl: clamp(2.6rem, 1.4rem + 5vw, 6.25rem);
+            --fs-page-title: max(var(--fs-3xl), calc(var(--fs-4xl) * .8));
+            --container-max: 1280px;
+            --container-gutter: clamp(1.1rem, .5rem + 2.6vw, 2.75rem);
+            --gap-section: clamp(2.75rem, 2rem + 3vw, 4.75rem);
+            --shadow-btn: 0 4px 16px rgba(0, 0, 0, .24);
+            --glow-white: 0 14px 34px -16px rgba(255, 255, 255, .55);
+            --ease-out: cubic-bezier(.16, 1, .3, 1);
+            --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+            --ease-roll: cubic-bezier(.65, 0, .35, 1);
+            --dur-fast: .25s;
+            --dur: .6s;
         }
 
         *,
@@ -41,148 +92,490 @@
         }
 
         html {
-            background:
-                radial-gradient(50% 40% at 15% 10%, rgba(5, 55, 122, .7), transparent 70%),
-                radial-gradient(40% 35% at 85% 90%, rgba(254, 185, 68, .08), transparent 70%),
-                var(--color-bg);
+            background: var(--color-bg);
             color: var(--color-text);
-            font-family: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            font-family: var(--font-body);
             -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
         body {
             margin: 0;
             min-height: 100dvh;
             display: grid;
-            place-items: center;
-            padding: 40px 24px;
+            grid-template-rows: auto 1fr auto;
+            overflow-x: clip;
         }
 
-        main {
-            max-width: 620px;
-            text-align: center;
+        h1,
+        p,
+        ol {
+            margin: 0;
+        }
+
+        ol {
+            padding: 0;
+            list-style: none;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--color-gold);
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* ─── The site's backdrop: a slow aurora and a faint engineering grid ─── */
+        .aurora,
+        .grid-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .aurora {
+            z-index: -2;
+            background:
+                radial-gradient(34% 30% at 18% 12%, rgba(5, 55, 122, .75), transparent 70%),
+                radial-gradient(30% 26% at 86% 8%, rgba(58, 52, 150, .3), transparent 70%),
+                radial-gradient(28% 24% at 72% 78%, rgba(254, 185, 68, .08), transparent 70%),
+                radial-gradient(40% 36% at 30% 92%, rgba(5, 55, 122, .45), transparent 70%),
+                linear-gradient(180deg, var(--color-bg), var(--color-bg-2) 60%, var(--color-bg));
+            transform: translate3d(-2%, -1%, 0) scale(1.5);
+            animation: aurora 38s var(--ease-in-out) infinite alternate;
+        }
+
+        @keyframes aurora {
+            to {
+                transform: translate3d(2%, 1%, 0) scale(1.5) rotate(4deg);
+            }
+        }
+
+        .grid-bg {
+            z-index: -1;
+            background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+            background-size: 88px 88px;
+            opacity: .32;
+            -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent 75%);
+            mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent 75%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin-inline: auto;
+            padding-inline: var(--container-gutter);
+        }
+
+        /* ─── Top bar: the header's brand, and the Arabic home ─── */
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding-block: 22px;
+            border-bottom: 1px solid var(--color-line);
         }
 
         .brand {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            color: inherit;
-            text-decoration: none;
-            font-size: 1.25rem;
-            font-weight: 600;
+            gap: 10px;
         }
 
         .brand img {
-            width: 40px;
+            width: 36px;
             height: auto;
         }
 
-        .code {
-            margin: 48px 0 0;
-            font-family: ui-monospace, 'JetBrains Mono', monospace;
-            font-size: .78rem;
-            letter-spacing: .3em;
+        .brand-text {
+            display: grid;
+            line-height: 1.05;
+        }
+
+        .brand-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: .02em;
+        }
+
+        .brand-sub {
+            margin-top: 3px;
+            font-family: var(--font-mono);
+            font-size: .55rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .lang {
+            font-family: var(--font-arabic);
+            font-size: var(--fs-sm);
+            color: var(--color-muted);
+            transition: color var(--dur-fast) var(--ease-out);
+        }
+
+        .lang:hover {
+            color: var(--color-text);
+        }
+
+        /* ─── The page: title and lead beside a "Where to next" list (the inner pages' index header) ─── */
+        main {
+            position: relative;
+            display: grid;
+            align-content: center;
+            padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+        }
+
+        /* the code as a faint outlined backdrop, as the spotlights' product names */
+        .mark {
+            position: absolute;
+            inset-inline-end: calc(var(--container-gutter) * -.5);
+            bottom: 0;
+            z-index: -1;
+            font-size: clamp(9rem, 4rem + 22vw, 24rem);
+            font-weight: 700;
+            line-height: .8;
+            letter-spacing: -.05em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .045);
+            user-select: none;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+            align-items: end;
+            gap: var(--gap-section);
+        }
+
+        .label {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-mono);
+            font-size: var(--fs-label);
+            font-weight: 500;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--color-muted);
+        }
+
+        .label b {
+            font-weight: 500;
             color: var(--color-gold);
         }
 
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--color-gold);
+            box-shadow: 0 0 0 3px rgba(254, 185, 68, .15), 0 0 12px var(--color-gold);
+            flex: none;
+            animation: blink 2.4s var(--ease-in-out) infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: .35;
+            }
+        }
+
         h1 {
-            margin: 14px 0 0;
-            font-size: clamp(2.2rem, 1.4rem + 3.5vw, 3.6rem);
+            margin-block: 24px;
+            font-size: var(--fs-page-title);
             font-weight: 500;
-            letter-spacing: -.02em;
-            line-height: 1.08;
+            line-height: 1;
+            letter-spacing: -.04em;
         }
 
-        p {
-            margin: 18px auto 0;
-            max-width: 46ch;
-            color: var(--color-muted);
-            font-size: 1.0625rem;
+        h1 em {
+            display: inline-block;
+            padding-inline-end: .08em;
+            font-family: var(--font-accent);
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.04em;
+            letter-spacing: 0;
+            background: var(--gradient-gold);
+            background-size: 220% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: sheen 7s var(--ease-in-out) infinite;
+        }
+
+        @keyframes sheen {
+            50% {
+                background-position: 100% 0;
+            }
+        }
+
+        .lead {
+            max-width: 32rem;
+            font-size: var(--fs-hero-lead);
             line-height: 1.6;
+            color: var(--color-muted);
         }
 
-        p[lang="ar"] {
-            font-family: 'IBM Plex Sans Arabic', 'Satoshi', system-ui, sans-serif;
+        .lead[lang="ar"] {
             margin-top: 10px;
+            font-family: var(--font-arabic);
+            font-size: var(--fs-base);
         }
 
         .actions {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
             gap: 12px;
-            margin-top: 32px;
+            margin-top: 36px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            gap: .5rem;
             padding: .9rem 1.8rem;
             border-radius: 999px;
-            font-size: 1rem;
+            font-size: var(--fs-base);
             font-weight: 500;
-            text-decoration: none;
-            color: var(--color-text);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+            white-space: nowrap;
+            box-shadow: var(--shadow-btn);
         }
 
         .btn-primary {
-            background: linear-gradient(180deg, #ffffff, #e8edf6);
             color: var(--color-on-white);
-            box-shadow: 0 10px 30px -12px rgba(255, 255, 255, .45);
+            background: var(--gradient-white);
+            box-shadow: var(--glow-white), inset 0 1px 0 #fff, inset 0 -1px 0 rgba(10, 27, 58, .1);
         }
 
-        .btn:focus-visible,
-        .links a:focus-visible,
-        .brand:focus-visible {
-            outline: 2px solid var(--color-gold);
-            outline-offset: 3px;
+        .btn-glass {
+            color: var(--color-text);
+            background-color: rgba(255, 255, 255, .04);
+            box-shadow: inset 0 0 0 1px var(--color-line-2), var(--shadow-btn);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
         }
 
-        .links {
+        .btn-glass[lang="ar"] {
+            font-family: var(--font-arabic);
+        }
+
+        /* the site's only button hover: the label rolls */
+        .roll {
+            position: relative;
+            display: inline-block;
+            overflow: hidden;
+            line-height: 1.3;
+        }
+
+        .roll>span,
+        .roll::after {
+            display: block;
+            transition: transform .5s var(--ease-roll);
+        }
+
+        .roll::after {
+            content: attr(data-text);
+            position: absolute;
+            inset-inline-start: 0;
+            top: 100%;
+            width: 100%;
+        }
+
+        .btn:hover .roll>span,
+        .btn:hover .roll::after,
+        .btn:focus-visible .roll>span,
+        .btn:focus-visible .roll::after {
+            transform: translateY(-100%);
+        }
+
+        .next-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-family: var(--font-mono);
+            font-size: var(--fs-label);
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--color-dim);
+        }
+
+        .next ol {
+            display: grid;
+            border-bottom: 1px solid var(--color-line);
+        }
+
+        .next a {
+            display: grid;
+            grid-template-columns: 2.4rem minmax(0, 1fr) 18px;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 2px;
+            border-top: 1px solid var(--color-line);
+            font-size: var(--fs-card-title);
+            font-weight: 500;
+            color: var(--color-muted);
+            transition: color var(--dur-fast) var(--ease-out);
+        }
+
+        .next .num {
+            font-family: var(--font-mono);
+            font-size: var(--fs-xs);
+            color: var(--color-dim);
+            transition: color var(--dur-fast) var(--ease-out);
+        }
+
+        .next svg {
+            width: 18px;
+            height: 18px;
+            transition: translate var(--dur) var(--ease-out), color var(--dur-fast);
+        }
+
+        .next a:hover,
+        .next a:focus-visible {
+            color: var(--color-text);
+        }
+
+        .next a:hover .num,
+        .next a:hover svg,
+        .next a:focus-visible .num {
+            color: var(--color-gold);
+        }
+
+        .next a:hover svg {
+            translate: 3px 0;
+        }
+
+        /* ─── Bottom strip: how to reach a person ─── */
+        .foot {
             display: flex;
             flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px 22px;
-            margin: 40px 0 0;
-            padding: 22px 0 0;
+            justify-content: space-between;
+            gap: 8px 24px;
+            padding-block: 20px 26px;
             border-top: 1px solid var(--color-line);
-            list-style: none;
+            font-family: var(--font-mono);
+            font-size: var(--fs-label);
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--color-dim);
         }
 
-        .links a {
-            color: var(--color-muted);
-            text-decoration: none;
-            font-size: .95rem;
+        .foot a {
+            transition: color var(--dur-fast) var(--ease-out);
         }
 
-        .links a:hover {
+        .foot a:hover {
             color: var(--color-text);
+        }
+
+        .foot a[href^="tel:"] {
+            white-space: nowrap;
+        }
+
+        .foot-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+        }
+
+        /* ─── Tablets and phones: the list goes under the text ─── */
+        @media (max-width: 1023.98px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            h1 {
+                margin-block: 20px;
+            }
+
+            .actions {
+                margin-top: 28px;
+            }
+
+            .mark {
+                bottom: auto;
+                top: 1.5rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .aurora,
+            .dot,
+            h1 em {
+                animation: none;
+            }
+
+            .roll>span,
+            .roll::after,
+            .next svg {
+                transition: none;
+            }
         }
     </style>
 </head>
 
 <body>
-    <main>
-        <a class="brand" href="/"><img src="/images/logo-160.webp" alt="" width="40" height="27">ATEÏS Middle East</a>
-        <p class="code">ERROR 404</p>
-        <h1>This page is not on the network.</h1>
-        <p>The link may be old or mistyped. Everything else is still here: our systems, products and projects.</p>
-        <p lang="ar" dir="rtl">الصفحة غير موجودة. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح أنظمتنا ومنتجاتنا.</p>
-        <div class="actions">
-            <a class="btn btn-primary" href="/">Back to home</a>
-            <a class="btn" href="/ar/" lang="ar">الصفحة الرئيسية</a>
+    <div class="aurora" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="container">
+        <div class="bar">
+            <a class="brand" href="/">
+                <img src="/images/logo-160.webp" alt="" width="36" height="24">
+                <span class="brand-text">
+                    <span class="brand-name">ATEÏS</span>
+                    <span class="brand-sub">Middle East · Since 2006</span>
+                </span>
+            </a>
+            <a class="lang" href="/ar/" lang="ar" hreflang="ar">العربية</a>
         </div>
-        <ul class="links" aria-label="Main sections">
-            <li><a href="/solutions/">Solutions</a></li>
-            <li><a href="/products/">Products</a></li>
-            <li><a href="/velox/">VELOX</a></li>
-            <li><a href="/projects/">Projects</a></li>
-            <li><a href="/downloads/">Downloads</a></li>
-            <li><a href="/contact/">Contact</a></li>
-        </ul>
+    </header>
+
+    <main class="container">
+        <span class="mark" aria-hidden="true">404</span>
+        <div class="hero">
+            <div>
+                <span class="label"><b>404</b><i class="dot"></i>Page not found</span>
+                <h1>This page is not<br> <em>on the network.</em></h1>
+                <p class="lead">The link may be old or mistyped. Everything else is still here: our systems, products and projects.</p>
+                <p class="lead" lang="ar" dir="rtl">الصفحة غير موجودة. يمكنك العودة إلى الصفحة الرئيسية أو تصفّح أنظمتنا ومنتجاتنا.</p>
+                <div class="actions">
+                    <a class="btn btn-primary" href="/"><span class="roll" data-text="Back to home"><span>Back to home</span></span></a>
+                    <a class="btn btn-glass" href="/ar/" lang="ar" hreflang="ar"><span class="roll" data-text="الصفحة الرئيسية"><span>الصفحة الرئيسية</span></span></a>
+                </div>
+            </div>
+            <nav class="next" aria-labelledby="nextTitle">
+                <span class="next-title" id="nextTitle"><i class="dot"></i>Where to next</span>
+                <ol>
+                    <li><a href="/solutions/"><span class="num">01</span><span>Solutions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                    <li><a href="/products/"><span class="num">02</span><span>Products</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                    <li><a href="/velox/"><span class="num">03</span><span>VELOX</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                    <li><a href="/projects/"><span class="num">04</span><span>Projects</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                    <li><a href="/downloads/"><span class="num">05</span><span>Downloads</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                    <li><a href="/contact/"><span class="num">06</span><span>Contact</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></a></li>
+                </ol>
+            </nav>
+        </div>
     </main>
+
+    <footer class="container">
+        <div class="foot">
+            <span>ATEÏS Middle East FZCO · Dubai Silicon Oasis</span>
+            <span class="foot-links"><a href="tel:+97143262730">+971 4 326 2730</a><a href="mailto:info@ateis.ae">info@ateis.ae</a></span>
+        </div>
+    </footer>
 </body>
 
 </html>

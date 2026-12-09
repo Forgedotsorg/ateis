@@ -1,3 +1,4 @@
 # Kept in git, but not deployed (not served on the website)
-docs/
 i18n/
+# Apache-only rules for the production host
+.htaccess

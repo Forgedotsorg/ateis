@@ -1,0 +1,24 @@
+# ATEÏS Middle East: production host (Apache). Only website files are uploaded (the AteisME/ build);
+# these rules are the safety net on top of that.
+
+# No folder listings ("Index of /images/"), and the site's own page for anything missing or refused
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+ErrorDocument 403 /404.html
+
+AddType application/manifest+json .webmanifest
+AddType image/webp .webp
+
+# Hidden files (.git, .DS_Store, this file) and anything that is not a website file
+<FilesMatch "(^\.|\.(md|json|mjs|py|sh|zip|log|bak|ya?ml|ini|env|lock)$)">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(jpg|jpeg|png|webp|svg|pdf|ico|webmanifest)$">
+        Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+    </FilesMatch>
+</IfModule>

@@ -82,7 +82,9 @@ function adapt(block, p) {
   const d = depth(p);
   let b = block.replace(/(\s(?:src|href|srcset|data-src)=")([^"]*)"/g, (m, pre, val) =>
     pre + val.replace(/(^|,\s*)\.\//g, '$1' + (d ? up(d) : './')) + '"');
-  b = b.replace(/(<a class="lang-switch" href=")[^"]*(" hreflang="ar")/, '$1' + (d ? up(d) : './') + 'ar/' + p + '$2');
+  // Language menu: English → this page, العربية → the same page under /ar/
+  b = b.replace(/(<a class="lang-opt" href=")[^"]*(" hreflang="en")/, '$1' + (d ? up(d) : './') + p + '$2');
+  b = b.replace(/(<a class="lang-opt" href=")[^"]*(" hreflang="ar")/, '$1' + (d ? up(d) : './') + 'ar/' + p + '$2');
   return b;
 }
 const home = fs.readFileSync(pageFile(''), 'utf8');
@@ -231,9 +233,13 @@ function arabicPage(p, src) {
   swap('<meta property="og:url" content="' + url + '">', '<meta property="og:url" content="' + arUrl + '">');
   swap('<meta property="og:locale" content="en_AE">', '<meta property="og:locale" content="ar_AE">');
   swap('<meta property="og:locale:alternate" content="ar_AE">', '<meta property="og:locale:alternate" content="en_AE">');
-  // Language switch: on /ar/ it links back to the same English page
-  swap('<a class="lang-switch" href="' + (d ? up(d) : './') + 'ar/' + p + '" hreflang="ar" lang="ar" aria-label="العربية" data-no-i18n>ع</a>',
-    '<a class="lang-switch" href="' + up(d + 1) + p + '" hreflang="en" lang="en" aria-label="EN – English" data-no-i18n>EN</a>');
+  // Language menu: Arabic is the current language here; English links back to the same English page
+  swap('aria-label="Language: English" data-no-i18n>', 'aria-label="اللغة: العربية" data-no-i18n>');
+  swap('<span class="lang-label">English</span>', '<span class="lang-label">العربية</span>');
+  swap('<a class="lang-opt" href="' + (d ? up(d) : './') + p + '" hreflang="en" lang="en" aria-current="page" data-no-i18n>',
+    '<a class="lang-opt" href="' + up(d + 1) + p + '" hreflang="en" lang="en" data-no-i18n>');
+  swap('<a class="lang-opt" href="' + (d ? up(d) : './') + 'ar/' + p + '" hreflang="ar" lang="ar" data-no-i18n>',
+    '<a class="lang-opt" href="./" hreflang="ar" lang="ar" aria-current="page" data-no-i18n>');
   // Arabic font (inlined @font-face, see i18n/ar-fonts.html)
   html = html.replace('</head>', fs.readFileSync(FONTS_FILE, 'utf8').trim() + '\n</head>');
 
