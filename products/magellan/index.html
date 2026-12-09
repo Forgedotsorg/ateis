@@ -191,7 +191,7 @@
             --color-velox: #c4161c;     /* VELOX red (logo): fire + emergency only */
             --color-amber: #ff8a3d;
             --color-ok: #3ddc97;        /* status lights */
-            --color-wa: #25d366;
+            --color-wa: #25d366;  /* WhatsApp's own green (user, 2026-12-09) */
             /* Text + lines */
             --color-text: #eef2fb;
             --color-muted: #8e9bb8;
@@ -215,8 +215,8 @@
             --gap-title: var(--space-6);  /* 24: a section title → its description, wherever the description sits below it */
             --block-pad: clamp(22px, 1rem + 1.2vw, 34px); /* 34 / 22: above and below the text of a hairline block (.cap-group, About's people, Industries' sector rows) */
             --fs-chip: .8125rem;         /* chips and pills */
-            --color-chat: #fdc532;       /* the chat's yellow: the launcher key, the send button */
-            --color-chat-head: #f0a72c;  /* the chat header's deep end: it runs from --color-chat (the send button's yellow) to this gold; white text with a soft warm shadow */
+            --color-chat: #fdc532;       /* the chat's yellow: the teaser's dot and chips */
+            --gradient-chat-head: linear-gradient(135deg, #1d3364, #13244c 55%, #0e1c3d);  /* the chat header: console navy, lit from the top corner as first-emirates' */
 
             /* Gradients */
             --gradient-gold: linear-gradient(100deg, #feb944 0%, #fcc72f 50%, #feb944 100%);
@@ -741,8 +741,9 @@
             backdrop-filter: blur(10px);
         }
 
+        /* white label and icon (user, 2026-12-09) */
         .btn-wa {
-            color: #04140a;
+            color: #fff;
             background-color: var(--color-wa);
         }
 
@@ -987,7 +988,7 @@
         }
 
         /* The bar: a full-width console faceplate along the top edge. Deep navy glass (content never reads through),
-           a faint brushed grain, a brushed champagne line along the bottom with a slow light sweep, and the
+           a faint brushed grain, a still brushed champagne line along the bottom (no light sweep: user, 2026-12-09), and the
            signal-level line on it (reading progress). The contents keep the page's width. */
         .header-bar {
             position: relative;
@@ -1009,27 +1010,14 @@
             transition: height var(--dur) var(--ease-out);
         }
 
-        /* the brushed champagne line along the bottom, with a light that sweeps along it */
+        /* the brushed champagne line along the bottom (still) */
         .header-bar::before {
             content: "";
             position: absolute;
             inset: auto 0 0;
             height: 1px;
-            background:
-                linear-gradient(90deg, transparent 30%, rgba(255, 241, 214, .9) 45%, transparent 60%) 0 0 / 300% 100%,
-                linear-gradient(90deg, rgba(230, 198, 144, .08), rgba(230, 198, 144, .45) 25%, rgba(230, 198, 144, .45) 75%, rgba(230, 198, 144, .08));
-            animation: barSweep 9s linear infinite;
+            background: linear-gradient(90deg, rgba(230, 198, 144, .08), rgba(230, 198, 144, .45) 25%, rgba(230, 198, 144, .45) 75%, rgba(230, 198, 144, .08));
             pointer-events: none;
-        }
-
-        @keyframes barSweep {
-            from {
-                background-position: 150% 0, 0 0;
-            }
-
-            to {
-                background-position: -150% 0, 0 0;
-            }
         }
 
         .site-header.scrolled .header-bar {
@@ -4681,19 +4669,14 @@
             will-change: transform, opacity;
         }
 
-        /* the live dot on the logo (chat header, phone launcher): the launcher's plain dot and soft pulse,
-           no white border (the ring crossing a border flickered) */
+        /* the live dot on the logo (chat header and launcher), as first-emirates: on the logo's edge with a white border */
         .at-ava .dot-live {
             position: absolute;
-            inset-inline-end: 0;
-            bottom: 1px;
-            width: 9px;
-            height: 9px;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
-        }
-
-        .at-ava .dot-live::after {
-            inset: -2px;
+            inset-inline-end: -1px;
+            bottom: -1px;
+            width: 12px;
+            height: 12px;
+            border: 2px solid #fff;
         }
 
         @keyframes pulseRing {
@@ -4758,10 +4741,6 @@
             height: 31px;
         }
 
-        .at-fab-ava .dot-live {
-            display: none;
-        }
-
         .at-fab-txt {
             display: grid;
             gap: 3px;
@@ -4784,21 +4763,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: var(--fs-2xs);
             font-weight: 500;
             letter-spacing: .14em;
             text-transform: uppercase;
             color: var(--color-muted);
-        }
-
-        .at-fab-txt .dot-live {
-            width: 6px;
-            height: 6px;
-        }
-
-        .at-fab-txt .dot-live::after {
-            inset: -2px;
         }
 
         .at-fab.hide {
@@ -4867,7 +4837,7 @@
             align-items: center;
             gap: 8px;
             margin-bottom: 8px;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: var(--fs-2xs);
             font-weight: 500;
             letter-spacing: .14em;
@@ -4943,10 +4913,10 @@
             display: none;
             flex-direction: column;
             width: 440px;
-            height: min(680px, calc(100dvh - 44px));
-            border-radius: var(--radius-xl);
-            /* a raised panel: a lighter slate navy than the page, a fine light edge and a deep shadow, so it reads above the page */
-            background: linear-gradient(180deg, #142142, #0f1932 55%, #0c152b);
+            height: min(660px, calc(100dvh - 44px));
+            border-radius: var(--radius-lg);
+            /* a raised panel: a deep navy a touch above the page (user, 2026-12-09: darker), a fine light edge and a deep shadow */
+            background: linear-gradient(180deg, #0b1530, #08112a 55%, #070f24);
             box-shadow:
                 inset 0 0 0 1px rgba(255, 255, 255, .12),
                 0 0 0 1px rgba(0, 0, 0, .45),
@@ -4962,24 +4932,12 @@
             animation: atChatIn .55s var(--ease-out);
         }
 
-        /* Expanded (desktop only): wider and full height, the same 22px gap above and below */
-        @media (min-width: 1024px) {
+        /* Size and position exactly as first-emirates: 440 × 660 in the corner (22px from the edges); expanded
+           (desktop and tablet; on phones the chat is always full screen) it is wider and full height, 22px gaps */
+        @media (min-width: 640.02px) {
             .at-chat.is-expanded {
                 width: min(780px, calc(100vw - 44px));
-                height: calc(100dvh - 44px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-            }
-        }
-
-        /* Small screens (not phones): the same 22px gap on all four sides; nothing to expand */
-        @media (min-width: 640.02px) and (max-width: 1023.98px) {
-            .at-chat {
-                inset: calc(22px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
-                width: auto;
-                height: auto;
-            }
-
-            .at-head .at-expand {
-                display: none;
+                height: calc(100dvh - 44px);
             }
         }
 
@@ -5012,12 +4970,12 @@
             gap: 12px;
             padding-block: 18px 16px;
             padding-inline: 18px 14px;
-            /* as first-emirates' header, in ATEÏS yellow: a diagonal gradient from the send button's yellow to a
-               deeper gold (no texture), white text, light white pills for the AI tag and the buttons */
-            background: linear-gradient(135deg, var(--color-chat), var(--color-chat-head));
-            box-shadow: 0 12px 24px -14px rgba(0, 0, 0, .7);
+            /* as first-emirates' header, in the site's console navy (the navbar's deep glass; user, 2026-12-09), a fine
+               light edge under it: white text, the logo on its white circle, light white pills for the AI tag and the buttons */
+            background: var(--gradient-chat-head);
+            /* a fine light edge under it, so the header stands apart from the darker chat as first-emirates' does */
+            box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .1), 0 12px 24px -14px rgba(0, 0, 0, .7);
             color: #fff;
-            text-shadow: 0 1px 2px rgba(110, 60, 0, .45);
             overflow: hidden;
             z-index: 1;
         }
@@ -5030,7 +4988,7 @@
         .at-head .at-ava {
             width: 40px;
             height: 40px;
-            box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 4px 12px -4px rgba(60, 40, 0, .45);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, .16), 0 4px 12px -4px rgba(0, 0, 0, .5);
         }
 
         .at-title {
@@ -5059,7 +5017,6 @@
             letter-spacing: normal;
             text-transform: none;
             color: #fff;
-            text-shadow: 0 1px 2px rgba(110, 60, 0, .6);
         }
 
         .at-title small em {
@@ -5086,7 +5043,8 @@
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(255, 255, 255, .12);
+            /* a light white circle and a white icon (user, 2026-12-09) */
+            background: rgba(255, 255, 255, .14);
             color: #fff;
             flex: none;
             transition: color var(--dur-fast), box-shadow var(--dur-fast), transform .4s var(--ease-out);
@@ -5120,7 +5078,7 @@
 
         .at-day {
             align-self: center;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: .62rem;
             letter-spacing: .14em;
             text-transform: uppercase;
@@ -5177,7 +5135,7 @@
         .at-time {
             display: block;
             margin-top: 4px;
-            font-family: var(--font-mono);
+            font-family: var(--font-body);
             font-size: .64rem;
             color: var(--color-dim);
         }
@@ -5312,8 +5270,9 @@
             width: 38px;
             height: 38px;
             border-radius: 50%;
-            background: var(--color-chat);
-            color: var(--color-on-gold);
+            /* white with a black icon (user, 2026-12-09) */
+            background: #fff;
+            color: var(--color-on-white);
             flex: none;
         }
 
@@ -5456,14 +5415,6 @@
             .at-fab-ava img {
                 width: 36px;
                 height: 36px;
-            }
-
-            .at-fab-ava .dot-live {
-                display: block;
-                inset-inline-end: 2px;
-                bottom: 3px;
-                width: 11px;
-                height: 11px;
             }
 
             .at-fab-txt {
@@ -6161,11 +6112,6 @@
             transform-origin: 0 100%;
         }
 
-        /* the chat header's light starts on the reading side */
-        [dir="rtl"] .at-head {
-            background: linear-gradient(225deg, var(--color-chat), var(--color-chat-head));
-        }
-
         /* ══ /SHARED:css-rtl ══ */
 
         /* ═══════════════════════════════════════════════════
@@ -6523,7 +6469,7 @@
         </span>
         <span class="at-fab-txt">
             <span class="hover-roll-text" data-text="Ask ATEÏS"><span>Ask ATEÏS</span></span>
-            <small><span class="dot-live"></span>AI · online</small>
+            <small>AI · online</small>
         </span>
     </button>
 
