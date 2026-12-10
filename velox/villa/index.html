@@ -5100,9 +5100,14 @@
         .at-msg.bot {
             align-self: flex-start;
             border-radius: 18px;
-            border-start-start-radius: 5px;
+            border-top-left-radius: 5px; /* the tail on the page's start side (set physically: the bubble's own dir can differ) */
             box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); /* an outlined bubble: the border, no fill */
             color: #c9d3e8;
+        }
+
+        [dir="rtl"] .at-msg.bot {
+            border-radius: 18px;
+            border-top-right-radius: 5px;
         }
 
         .at-msg.bot b {
@@ -5115,6 +5120,9 @@
             text-decoration: underline;
             text-underline-offset: 2px;
             word-break: break-all;
+            /* a web address or email stays one left-to-right unit inside Arabic text, even when it wraps */
+            direction: ltr;
+            unicode-bidi: isolate;
         }
 
         .at-msg.user {
@@ -7341,19 +7349,25 @@
             try { localStorage.setItem(HIST_KEY, JSON.stringify({ lang: HIST_LANG, saved: Date.now(), items: items })); } catch (e) { }
           }
           function histClear() { try { localStorage.removeItem(HIST_KEY); } catch (e) { } }
-          // KB answers are HTML (<b>, \n); history keeps plain text with **bold**, like the agent's replies
-          function plain(html) { var d = document.createElement('div'); d.innerHTML = String(html).replace(/<br\s*\/?>/gi, '\n').replace(/<b>(.*?)<\/b>/gi, '**$1**'); return d.textContent; }
+          // KB answers are HTML (<b>, \n); history keeps plain text with **bold**, like the agent's replies.
+          // Parsed in an inert document (DOMParser): nothing in it loads or runs, unlike innerHTML on a page element.
+          function plain(html) { var doc = new DOMParser().parseFromString(String(html).replace(/<br\s*\/?>/gi, '\n').replace(/<b>(.*?)<\/b>/gi, '**$1**'), 'text/html'); return doc.body.textContent; }
 
           // time in the page's language (Arabic page: "11:12 م", with Western digits as used across the site)
           var TIME_LOCALE = document.documentElement.lang === 'ar' ? 'ar-AE-u-nu-latn' : [];
           function now(ts) { try { return new Date(ts || Date.now()).toLocaleTimeString(TIME_LOCALE, { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
-          function stamp(d, ts) { var t = document.createElement('span'); t.className = 'at-time'; t.textContent = now(ts); d.appendChild(t); }
+          // <bdi>: the time keeps its own order ("08:53 AM", "08:53 ص") inside an answer of either direction
+          function stamp(d, ts) { var t = document.createElement('span'); t.className = 'at-time'; var b = document.createElement('bdi'); b.textContent = now(ts); t.appendChild(b); d.appendChild(t); }
           function scrollDown() { body.scrollTop = body.scrollHeight; }
           // <bdi>: the visitor's text keeps its own direction (an English question on the Arabic page reads
           // "Do you install CCTV?", not "?Do you install CCTV"); the bubble itself stays where it is.
           function addUser(t, ts) { var d = document.createElement('div'); d.className = 'at-msg user'; var b = document.createElement('bdi'); b.textContent = t; d.appendChild(b); stamp(d, ts); body.appendChild(d); scrollDown(); }
+          // Each answer reads in its own direction: any Arabic letter → right to left, none → left to right
+          // (an English answer on the Arabic page, or an Arabic one on the English page, still reads naturally)
+          var AR_LETTER = /[\u0600-\u06FF]/;
+          function botDir(el, text) { el.dir = AR_LETTER.test(text) ? 'rtl' : 'ltr'; }
           function addBot(html, instant, ts) {
-            var d = document.createElement('div'); d.className = 'at-msg bot'; body.appendChild(d);
+            var d = document.createElement('div'); d.className = 'at-msg bot'; botDir(d, html); body.appendChild(d);
             if (reduced || instant) { d.innerHTML = html; stamp(d, ts); scrollDown(); return Promise.resolve(); }
             return new Promise(function (res) {
               var i = 0;
@@ -7388,7 +7402,8 @@
               if (list.length) return { chips: list, act: false };
             }
             var hit = localHit(q), alt;
-            if (hit === FALLBACK || hit === KB[0]) { alt = localHit(plain(reply)); if (alt !== FALLBACK && alt !== KB[0]) hit = alt; }
+            // the AI's reply is plain text: matched as it is, never parsed as HTML
+            if (hit === FALLBACK || hit === KB[0]) { alt = localHit(String(reply)); if (alt !== FALLBACK && alt !== KB[0]) hit = alt; }
             if (hit === FALLBACK) return { chips: [C.services, C.quote, C.human], act: false };
             var asked = String(q).trim().toLowerCase();
             return { chips: (hit.chips || []).filter(function (c) { return c.toLowerCase() !== asked; }), act: !!hit.act };
@@ -7423,7 +7438,7 @@
               histPush('assistant', reply);
               var pick = pickFollowUp(q, reply, null);
               function after() { if (pick.act) addActions(); addChips(pick.chips); setBusy(false); }
-              if (bubble) { bubble.innerHTML = atFmtReply(reply); stamp(bubble); scrollDown(); after(); }
+              if (bubble) { bubble.innerHTML = atFmtReply(reply); botDir(bubble, reply); stamp(bubble); scrollDown(); after(); }
               else addBot(atFmtReply(reply), true).then(after);
             }
             function fallback(status, message) {
@@ -7443,7 +7458,7 @@
                   bubble = document.createElement('div'); bubble.className = 'at-msg bot'; bubble.setAttribute('aria-busy', 'true');
                   body.appendChild(bubble);
                 }
-                bubble.innerHTML = atFmtReply(streamed); scrollDown();
+                bubble.innerHTML = atFmtReply(streamed); botDir(bubble, streamed); scrollDown();
               }
               else if (ev === 'done') { if (data.answer || streamed) finish(data.answer || streamed); else fallback(); }
               else if (ev === 'error') fallback(data.status, data.message);
@@ -7509,7 +7524,7 @@
             var items = histGet();
             if (items.length) { // returning visitor: show the saved conversation instead of the greeting
               var d = document.createElement('div'); d.className = 'at-day'; d.textContent = L('Earlier'); body.appendChild(d);
-              items.forEach(function (h) { if (h.role === 'user') addUser(h.text, h.at); else addBot(atFmt(h.text), true, h.at); });
+              items.forEach(function (h) { if (h.role === 'user') addUser(h.text, h.at); else addBot(atFmtReply(h.text), true, h.at); });
               addBot(L("Welcome back! Ask me anything else."), true);
               if (!instant) addChips([C.services, C.quote, C.human]);
               return;

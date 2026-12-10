@@ -7,6 +7,12 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 ErrorDocument 403 /404.html
 
+# Ignore the rewrite rules of any parent folder: on the host this site's folder sits inside the main domain's
+# public_html, whose WordPress-style rules sent every missing address to /index.php in a loop (a 500, not our 404)
+<IfModule mod_rewrite.c>
+    RewriteEngine Off
+</IfModule>
+
 AddType application/manifest+json .webmanifest
 AddType image/webp .webp
 AddType font/woff2 .woff2
