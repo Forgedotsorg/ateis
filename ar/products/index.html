@@ -7567,7 +7567,7 @@
           var greeted = false, opened = false;
 
           /* Chat history: the last 8 messages live only in the visitor's browser (localStorage, expires
-             after 24h). They are shown again on reload only; they are never sent to forgeweb (it gets just the new question).
+             after 24h). They are shown again on reload, and the last 6 go to forgeweb with each new question as its "history" (histForAgent).
              Each page language keeps its own chat (aeChatHistory-en / aeChatHistory-ar), so the English
              page never shows the Arabic conversation and vice versa. */
           var HIST_LANG = document.documentElement.lang === 'ar' ? 'ar' : 'en';
@@ -7587,6 +7587,14 @@
             try { localStorage.setItem(HIST_KEY, JSON.stringify({ lang: HIST_LANG, saved: Date.now(), items: items })); } catch (e) { }
           }
           function histClear() { try { localStorage.removeItem(HIST_KEY); } catch (e) { } }
+          // forgeweb's "history": the last 6 messages before the new question, oldest first, as plain text
+          // ({ role: "user" | "assistant", text }). Read from the saved chat, so the conversation carries on after
+          // a reload or a page change; a cleared or expired chat sends an empty list. Never the new question
+          // itself, notices or typing labels (those are never saved).
+          var AT_HIST_SEND = 6;
+          function histForAgent() {
+            return histGet().slice(-AT_HIST_SEND).map(function (h) { return { role: h.role === 'user' ? 'user' : 'assistant', text: String(h.text || '') }; });
+          }
           // KB answers are HTML (<b>, \n); history keeps plain text with **bold**, like the agent's replies.
           // Parsed in an inert document (DOMParser): nothing in it loads or runs, unlike innerHTML on a page element.
           function plain(html) { var doc = new DOMParser().parseFromString(String(html).replace(/<br\s*\/?>/gi, '\n').replace(/<b>(.*?)<\/b>/gi, '**$1**'), 'text/html'); return doc.body.textContent; }
@@ -7652,7 +7660,7 @@
              visitor" while queued), then the answer appears in a bot bubble as it is written. The final text
              replaces the streamed one (forgeweb may tidy it at the end), then the usual follow-up chips.
              Any problem (unreachable, busy, limits, timeout) → the built-in answer, so the chat never breaks. */
-          function respond(q) {
+          function respond(q, history) {
             if (q === 'human') { var th = typing(); setTimeout(function () { th.remove(); showHit(HUMAN); }, reduced ? 60 : 400); return; }
             if (!AT_AGENT_URL || !AT_SITE_KEY) { respondLocal(q); return; }
 
@@ -7703,7 +7711,7 @@
             }
 
             arm();
-            fetch(AT_AGENT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteKey: AT_SITE_KEY, sessionId: AT_SESSION, message: q.slice(0, AT_MAX) }), signal: ctrl.signal })
+            fetch(AT_AGENT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ siteKey: AT_SITE_KEY, sessionId: AT_SESSION, message: q.slice(0, AT_MAX), history: history || [] }), signal: ctrl.signal })
               .then(function (r) {
                 // Errors before the answer starts (limits, not allowed…) come back as JSON
                 if (!r.ok || (r.headers.get('Content-Type') || '').indexOf('text/event-stream') === -1) {
@@ -7749,10 +7757,11 @@
           function ask(q) {
             if (busy) { flashNote(L("يُرجى انتظار الرد الحالي.")); return; }
             voiceStop(true); // sending (typed, spoken, chip or aeChat.ask) ends any recording
+            var prior = histForAgent(); // taken before the new question is saved
             addUser(q); histPush('user', q); setBusy(true);
             if (q === C.human || /talk to a human/i.test(q)) { respond('human'); return; }
             if (localHit(q).local) { respondLocal(q); return; } // e.g. "Request a quote", prices
-            respond(q);
+            respond(q, prior);
           }
 
           var GREETING = L("👋 مرحبًا، أنا <b>مساعد ATEÏS<\/b>. يمكنني مساعدتك في أنظمة PA/VA والإنذار الصوتي والصوتيات الاحترافية ومكبرات الصوت وأنظمة VELOX لكشف الحريق، وفي المشاريع وبيانات التواصل.\n\nكيف يمكنني مساعدتك اليوم؟");
