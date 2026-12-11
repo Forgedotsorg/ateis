@@ -5127,7 +5127,7 @@
             color: var(--color-gold-2);
             text-decoration: underline;
             text-underline-offset: 2px;
-            word-break: break-all;
+            overflow-wrap: anywhere; /* a long link breaks only where it must, not mid-word at every line end */
             /* a web address or email stays one left-to-right unit inside Arabic text, even when it wraps */
             direction: ltr;
             unicode-bidi: isolate;
@@ -7372,8 +7372,10 @@
           // time in the page's language (Arabic page: "11:12 م", with Western digits as used across the site)
           var TIME_LOCALE = document.documentElement.lang === 'ar' ? 'ar-AE-u-nu-latn' : [];
           function now(ts) { try { return new Date(ts || Date.now()).toLocaleTimeString(TIME_LOCALE, { hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
-          // <bdi>: the time keeps its own order ("08:53 AM", "08:53 ص") inside an answer of either direction
-          function stamp(d, ts) { var t = document.createElement('span'); t.className = 'at-time'; var b = document.createElement('bdi'); b.textContent = now(ts); t.appendChild(b); d.appendChild(t); }
+          // <bdi>: the time keeps its own order ("08:53 AM", "08:53 ص") inside an answer of either direction;
+          // the time line follows the page's direction, so it keeps its place whatever the answer's direction
+          var PAGE_DIR = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+          function stamp(d, ts) { var t = document.createElement('span'); t.className = 'at-time'; t.dir = PAGE_DIR; var b = document.createElement('bdi'); b.textContent = now(ts); t.appendChild(b); d.appendChild(t); }
           function scrollDown() { body.scrollTop = body.scrollHeight; }
           // <bdi>: the visitor's text keeps its own direction (an English question on the Arabic page reads
           // "Do you install CCTV?", not "?Do you install CCTV"); the bubble itself stays where it is.
